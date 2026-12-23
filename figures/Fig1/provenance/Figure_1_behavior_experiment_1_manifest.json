@@ -1,6 +1,12 @@
 {
   "analysis_directory": "/media/server/STORAGE/Apotome/Paper/analyses/Fig1/results",
   "analysis_status": "exploratory",
+  "calendar_review": {
+    "basis": "Author correction, laboratory log pending",
+    "calendar": "Fig1/provenance/Study_dates.csv",
+    "scope": "The original cohort label, renderer hash and graphics below describe the earlier rendering. The plotted values and statistics were reproduced using the author timeline.",
+    "working_cohort": "April_E1-E12"
+  },
   "dpi": 600,
   "excluded_separate_cohort": "August_E13-E14",
   "figure": "Figure_1_behavior_experiment_1",

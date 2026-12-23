@@ -517,7 +517,7 @@ def write_spanish_panel_legends(output_dir: Path) -> None:
         path = output_dir / f"Figure_1_behavior_experiment_1_Panel_{letter}_spanish_LEGEND.txt"
         path.write_text(f"Figura 1, panel {letter}. {text}\n", encoding="utf-8")
     master = (
-        "Figura 1. Experimento de una sola botella: análisis exploratorio de la cohorte de enero.\n\n"
+        "Figura 1. Experimento de una sola botella: análisis exploratorio de la cohorte de abril.\n\n"
         + "\n".join(f"({letter}) {panels[letter]}" for letter in "ABCD")
         + "\n\nLa unidad experimental y de inferencia es la jaula. El análisis principal "
           "usa un valor del día 6 por jaula; las observaciones individuales de ratones en "
@@ -585,7 +585,7 @@ def write_legends(output_dir: Path, consumption_stats: pd.DataFrame, weight_stat
     weight_global = float(weight_stats.loc[weight_stats["test"].eq(OMNIBUS_TEST), "p_raw"].iloc[0])
     panels = {
         "A": (
-            "January E1-E12 cage consumption from Day 1 through Day 6. "
+            "E1-E12 cage consumption from Day 1 through Day 6. "
             "Treatments are split into facets. Visual key: thin: cages; thick/band: equal-cage mean/95% CI. "
             "Thin hollow-marker lines are cages; thick lines are equal-cage means and shaded bands are "
             "pointwise descriptive 95% percentile intervals from "
@@ -599,7 +599,7 @@ def write_legends(output_dir: Path, consumption_stats: pd.DataFrame, weight_stat
             "pairwise exact p values are Holm-adjusted. The exact cage-label omnibus is retained in source data as a sensitivity analysis."
         ),
         "C": (
-            "January mouse body-weight changes from each mouse's Day-1 baseline, split into treatment "
+            "April mouse body-weight changes from each mouse's Day-1 baseline, split into treatment "
             "facets. Visual key: pale: mice; thin: cage-day; thick/band: equal-cage mean/95% CI. Pale points "
             "are individual mice, thin hollow-marker lines are cage-day means, and thick lines are equal-cage "
             "treatment means after first averaging mice within cage. Shaded bands are "
@@ -613,7 +613,7 @@ def write_legends(output_dir: Path, consumption_stats: pd.DataFrame, weight_stat
         ),
     }
     master = (
-        "Figure 1. Single bottle experiment: exploratory analysis of the January cohort.\n\n"
+        "Figure 1. Single bottle experiment: exploratory analysis of the April cohort.\n\n"
         + "\n".join(f"({letter}) {text}" for letter, text in panels.items())
         + "\n\nPrimary inference uses one Day-6 value per cage. August E13/E14 are a separate "
           "Water-only cohort with bottle-weight but no bottle-volume records and are not pooled. Nonpositive "
@@ -664,8 +664,8 @@ def main() -> int:
     weights = pd.read_csv(paths["body_weight_mouse_values"])
     weight_cages = pd.read_csv(paths["body_weight_cage_values"])
     weight_stats = pd.read_csv(paths["body_weight_statistics"])
-    if set(consumption["cohort"]) != {"January_E1-E12"}:
-        raise ValueError("Consumption figure values must contain only the January cohort")
+    if set(consumption["cohort"]) != {"April_E1-E12"}:
+        raise ValueError("Consumption figure values must contain only the April cohort")
     if weights["E"].isin(["E13", "E14"]).any() or weight_cages["E"].isin(["E13", "E14"]).any():
         raise ValueError("August E13/E14 must not enter Figure 1")
     if not consumption_stats["experimental_unit"].eq("cage").all():
@@ -796,7 +796,7 @@ def main() -> int:
     manifest = {
         "figure": "Figure_1_behavior_experiment_1",
         "analysis_status": "exploratory",
-        "primary_cohort": "January_E1-E12",
+        "primary_cohort": "April_E1-E12",
         "excluded_separate_cohort": "August_E13-E14",
         "seed": args.seed,
         "dpi": args.dpi,

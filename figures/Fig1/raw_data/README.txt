@@ -1,16 +1,14 @@
-FIGURE 1 RAW DATA
-=================
+Working inputs for Fig1 | Single-bottle experiment
 
-This directory contains independent physical copies of every raw data file
-required by the canonical Figure 1 analysis: cage-level bottle consumption and
-mouse-level body weights from Experiment 1.
+These CSVs apply a correction reported by the authors. The original laboratory
+log is still required to verify it. Date gives the working calendar, RecordedDate
+retains the entry from the archived file and DateBasis identifies the source.
+The archived dates for E1–E12 are in January 2025. The authors report a start
+on 2 April 2026 and readings on 3, 5, 7, 10 and 12 April. There was no reading
+on the start date. E13 and E14 remain in August 2025.
 
-The exact source paths and SHA-256 hashes are recorded in RAW_DATA_MANIFEST.csv.
-The sources are the paths named in docs/Commands_2026.txt, and both hashes match
-that document's 2026-08-14 provenance snapshot. Files were copied with metadata
-preservation and reflinks disabled. Source and destination hashes match, and
-source and destination inodes are distinct.
-
-The canonical analysis script's default runtime paths remain under
-analyses/Fig1/raw/. This raw_data directory is the figure-local preservation
-copy; no source file was moved, linked, or overwritten.
+All values, IDs, row order and elapsed intervals are preserved. Historic analysis
+labels 1, 3 and 6 correspond to exposure days 2, 4 and 6. See
+Fig1/provenance/Study_dates.csv for the full calendar and scope. In the manifest,
+source_sha256 identifies the archived input and destination_sha256 identifies
+this working version. The script also accepts the archived input.

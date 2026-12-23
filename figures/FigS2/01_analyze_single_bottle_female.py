@@ -3,7 +3,7 @@
 
 This is an exploratory, sex-stratified companion to Figure 1.  Cage consumption
 is calculated from bottle-volume change and assigned to sex only after verifying
-that every January cage is single-sex.  Body-weight trajectories retain mouse
+that every April cage is single-sex.  Body-weight trajectories retain mouse
 rows for display, but all treatment summaries and tests use cages. Day-6
 omnibus p values use ordinary one-way ANOVA; exhaustive cage-label omnibus
 results are retained as sensitivity analyses and pairwise tests remain exact.
@@ -35,7 +35,7 @@ PAPER_ROOT = next((path for path in HERE.parents if (path.name == "Paper" or ((p
 if PAPER_ROOT is None:  # pragma: no cover
     raise RuntimeError(f"Could not locate the Paper directory above {HERE}")
 ANALYSIS_ROOT = PAPER_ROOT / "analyses" / "FigS2"
-DEFAULT_RAW = ANALYSIS_ROOT / "raw"
+DEFAULT_RAW = PAPER_ROOT / "FigS2" / "raw_data"
 DEFAULT_OUT = ANALYSIS_ROOT / "results"
 DEFAULT_FIGURE1_REFERENCE = PAPER_ROOT / "analyses" / "Fig1" / "results"
 GENERATED_TREE_MARKER = ".paper_generated_tree.json"
@@ -45,14 +45,14 @@ TARGET_SEX = "Female"
 
 CONDITIONS = ("Water", "Sucrose", "Allulose")
 SEXES = ("Female", "Male")
-JANUARY_CAGES = tuple(f"E{number}" for number in range(1, 13))
+APRIL_CAGES = tuple(f"E{number}" for number in range(1, 13))
 PRIMARY_DAYS = (1, 3, 6)
 DATE_DAY_MAP = {
-    "2025-01-13": 1,
-    "2025-01-15": 3,
-    "2025-01-17": 6,
-    "2025-01-20": 9,
-    "2025-01-22": 11,
+    "2026-04-03": 1,
+    "2026-04-05": 3,
+    "2026-04-07": 6,
+    "2026-04-10": 9,
+    "2026-04-12": 11,
     "2025-08-18": 1,
     "2025-08-21": 3,
     "2025-08-24": 6,
@@ -65,6 +65,35 @@ EXPECTED_CAGE_COUNTS = {
     ("Male", "Sucrose"): 3,
     ("Male", "Allulose"): 2,
 }
+
+
+def working_dates(raw: pd.DataFrame) -> pd.Series:
+    """Apply the authors' provisional calendar to E1-E12, once per row.
+
+    The dated laboratory log is pending. Archived and revised CSVs are accepted.
+    See Fig1/provenance/Study_dates.csv for the distinction between exposure
+    days and the historical analysis labels.
+    """
+    calendar = {
+        "2025-01-13": "2026-04-03",
+        "2025-01-15": "2026-04-05",
+        "2025-01-17": "2026-04-07",
+        "2025-01-20": "2026-04-10",
+        "2025-01-22": "2026-04-12",
+    }
+    active = raw["E"].isin(APRIL_CAGES)
+    supplied = raw["Date"].astype(str)
+    if "RecordedDate" not in raw:
+        # Archived CSVs do not yet carry the second date column.
+        raw["RecordedDate"] = supplied
+        raw["DateBasis"] = np.where(
+            active, "Author timeline, dated laboratory log pending", "Recorded date confirmed unchanged"
+        )
+    recorded = raw["RecordedDate"].astype(str)
+    expected = recorded.where(~active, recorded.map(calendar))
+    if expected.isna().any() or not (supplied.eq(expected) | supplied.eq(recorded)).all():
+        raise ValueError("Unexpected date pair in the single-bottle inputs")
+    return pd.to_datetime(expected, errors="raise")
 
 
 def parse_args() -> argparse.Namespace:
@@ -197,12 +226,12 @@ def normalize_treatment(series: pd.Series) -> pd.Series:
 
 def cohort_for(cage: pd.Series, date: pd.Series) -> pd.Series:
     date_text = date.dt.strftime("%Y-%m-%d")
-    january = cage.isin(JANUARY_CAGES) & date_text.str.startswith("2025-01", na=False)
+    april = cage.isin(APRIL_CAGES) & date_text.str.startswith("2026-04", na=False)
     august = cage.isin(["E13", "E14"]) & date_text.str.startswith("2025-08", na=False)
     return pd.Series(
         np.select(
-            [january, august],
-            ["January_E1-E12", "August_E13-E14"],
+            [april, august],
+            ["April_E1-E12", "August_E13-E14"],
             default="Unassigned_or_mismatched",
         ),
         index=cage.index,
@@ -338,7 +367,7 @@ def endpoint_statistics(
     common = {
         "Sex": sex,
         "outcome": outcome,
-        "cohort": "January_E1-E12",
+        "cohort": "April_E1-E12",
         "endpoint_day": 6,
         "experimental_unit": "cage",
         "analysis_role": "exploratory_sex_stratified_not_interaction",
@@ -435,31 +464,31 @@ def prepare_consumption(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     raw["Sex"] = clean_text(raw["Sex"]).str.title()
     raw["Genotype"] = clean_text(raw["Genotype"])
     raw["MeasurementType"] = clean_text(raw["MeasurementType"])
-    raw["Date"] = pd.to_datetime(raw["Date"], errors="coerce")
+    raw["Date"] = working_dates(raw)
     raw["Value"] = pd.to_numeric(raw["Value"], errors="coerce")
     raw["cohort"] = cohort_for(raw["E"], raw["Date"])
     raw["study_day"] = raw["Date"].dt.strftime("%Y-%m-%d").map(DATE_DAY_MAP)
     raw["is_bottle_volume"] = raw["MeasurementType"].eq("Bottle_Volume")
 
     volume = raw.loc[
-        raw["cohort"].eq("January_E1-E12") & raw["is_bottle_volume"]
+        raw["cohort"].eq("April_E1-E12") & raw["is_bottle_volume"]
     ].copy()
     if volume.duplicated(["E", "Date"]).any():
-        raise ValueError("Duplicate January cage/date Bottle_Volume rows")
+        raise ValueError("Duplicate April cage/date Bottle_Volume rows")
     cage_design = volume.groupby("E", as_index=False).agg(
         n_sexes=("Sex", "nunique"),
         n_treatments=("Treatment", "nunique"),
         Sex=("Sex", "first"),
         Treatment=("Treatment", "first"),
     )
-    if set(cage_design["E"]) != set(JANUARY_CAGES):
-        raise ValueError("January bottle-volume data must contain exactly E1-E12")
+    if set(cage_design["E"]) != set(APRIL_CAGES):
+        raise ValueError("April bottle-volume data must contain exactly E1-E12")
     if not cage_design["n_sexes"].eq(1).all():
-        raise ValueError("Cage consumption cannot be sex-stratified: a January cage is mixed-sex")
+        raise ValueError("Cage consumption cannot be sex-stratified: an April cage is mixed-sex")
     if not cage_design["n_treatments"].eq(1).all():
-        raise ValueError("A January cage has multiple bottle treatments")
+        raise ValueError("An April cage has multiple bottle treatments")
     if not set(cage_design["Sex"]).issubset(set(SEXES)):
-        raise ValueError("January cage sex must be Female or Male")
+        raise ValueError("April cage sex must be Female or Male")
 
     volume = volume.sort_values(["E", "Date"], kind="mergesort")
     volume["previous_volume_ml"] = volume.groupby("E")["Value"].shift()
@@ -470,8 +499,8 @@ def prepare_consumption(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     baseline = volume.loc[volume["study_day"].eq(1), ["E", "Value"]].rename(
         columns={"Value": "baseline_volume_ml"}
     )
-    if baseline["E"].duplicated().any() or set(baseline["E"]) != set(JANUARY_CAGES):
-        raise ValueError("Every January cage must have exactly one Day-1 bottle-volume baseline")
+    if baseline["E"].duplicated().any() or set(baseline["E"]) != set(APRIL_CAGES):
+        raise ValueError("Every April cage must have exactly one Day-1 bottle-volume baseline")
     volume = volume.merge(baseline, on="E", how="left", validate="many_to_one")
     volume["cumulative_cage_volume_removed_ml"] = volume["baseline_volume_ml"] - volume["Value"]
     primary = volume.loc[volume["study_day"].isin(PRIMARY_DAYS)].copy()
@@ -479,7 +508,7 @@ def prepare_consumption(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
         raise ValueError("Consumption primary window contains duplicate cage/day rows")
     completeness = primary.groupby("E")["study_day"].nunique()
     if not completeness.eq(len(PRIMARY_DAYS)).all() or primary.shape[0] != 36:
-        raise ValueError(f"Incomplete January consumption trajectories: {completeness.to_dict()}")
+        raise ValueError(f"Incomplete April consumption trajectories: {completeness.to_dict()}")
     return raw, natural_cage(primary)
 
 
@@ -496,27 +525,27 @@ def prepare_weights(path: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFram
     raw["Genotype"] = clean_text(raw["Genotype"])
     raw["AnimalID"] = clean_text(raw["AnimalID"])
     raw["subject_id"] = raw["E"] + "|" + raw["AnimalID"]
-    raw["Date"] = pd.to_datetime(raw["Date"], errors="coerce")
+    raw["Date"] = working_dates(raw)
     # Author clarification, 2026-09-08: FR5-4 moved E2 -> E10 for dehydration
-    # on January 17 AFTER the day-6 measurement. Keep source labels and records.
+    # on 7 April 2026 AFTER the day-6 measurement. Keep source labels and records.
     raw["Treatment_source"] = raw["Treatment"]
     raw["animal_id_reconciled"] = raw["subject_id"]
     moved = raw["AnimalID"].eq("FR5-4") & raw["E"].isin(["E2", "E10"])
     raw.loc[moved, "animal_id_reconciled"] = "E2|FR5-4"
     control = raw["E"].eq("E10") & raw["AnimalID"].eq("FR6-2") & raw["Treatment"].eq("Control")
     raw.loc[control, "Treatment"] = "Water"
-    after_transfer = moved & raw["E"].eq("E10") & raw["Date"].gt(pd.Timestamp("2025-01-17"))
+    after_transfer = moved & raw["E"].eq("E10") & raw["Date"].gt(pd.Timestamp("2026-04-07"))
     raw.loc[after_transfer, "Treatment"] = "Water"
     raw["author_clarification"] = ""
     raw.loc[control, "author_clarification"] = "Control label reconciled to Water in control cage E10"
-    raw.loc[moved, "author_clarification"] = "Same animal; humane transfer for dehydration after day-6 measurement on 2025-01-17"
+    raw.loc[moved, "author_clarification"] = "Same animal; humane transfer for dehydration after day-6 measurement on 2026-04-07 (author timeline, log pending)"
     raw["post_humane_transfer"] = after_transfer
     raw["BodyWeight"] = pd.to_numeric(raw["BodyWeight"], errors="coerce")
     raw["cohort"] = cohort_for(raw["E"], raw["Date"])
     raw["study_day"] = raw["Date"].dt.strftime("%Y-%m-%d").map(DATE_DAY_MAP)
     raw["invalid_nonpositive_weight"] = raw["BodyWeight"].isna() | raw["BodyWeight"].le(0)
     raw["primary_row"] = (
-        raw["cohort"].eq("January_E1-E12")
+        raw["cohort"].eq("April_E1-E12")
         & raw["Treatment"].isin(CONDITIONS)
         & raw["study_day"].isin(PRIMARY_DAYS)
         & ~raw["invalid_nonpositive_weight"]
@@ -559,7 +588,7 @@ def make_cage_sex_audit(
     consumption: pd.DataFrame, weights: pd.DataFrame
 ) -> pd.DataFrame:
     rows: list[dict[str, object]] = []
-    for cage in JANUARY_CAGES:
+    for cage in APRIL_CAGES:
         c = consumption.loc[consumption["E"].eq(cage)]
         w = weights.loc[weights["E"].eq(cage)]
         c_sexes = sorted(set(c["Sex"].astype(str)))
@@ -609,7 +638,7 @@ def write_audit(
         "## Decision",
         "",
         f"Figure {FIGURE_NUMBER} is an exploratory sex-stratified companion to Figure 1. It repeats the "
-        f"January single-bottle outcomes within {TARGET_SEX.lower()} cages. It is not a "
+        f"April single-bottle outcomes within {TARGET_SEX.lower()} cages. It is not a "
         "treatment-by-sex interaction analysis and must not be interpreted as evidence that a "
         "treatment effect differs between sexes.",
         "",
@@ -618,7 +647,7 @@ def write_audit(
         f"- All {cage_audit.shape[0]} included {TARGET_SEX.lower()} cages contain one recorded sex in the "
         "bottle-volume file and one recorded sex among primary weight mice.",
         "- Sex and treatment agree across the consumption and primary body-weight sources for "
-        "every January cage. Therefore cage consumption can be labeled by cage sex without "
+        "every April cage. Therefore cage consumption can be labeled by cage sex without "
         "assigning a shared bottle measurement to individual mice.",
         "- Consumption is calculated from cage-bottle volume change and can include "
         "unmeasured leakage or evaporation; it is not individual intake.",
@@ -656,7 +685,7 @@ def write_audit(
         "bootstrap intervals with two or three cages are descriptive and unstable.",
         "3. No treatment-by-sex interaction is estimated or tested. Comparing significance in "
         "females with significance in males would be invalid.",
-        "4. Sex is assigned at cage level only because every January cage passed the single-sex "
+        "4. Sex is assigned at cage level only because every April cage passed the single-sex "
         "cross-source audit recorded in cage_sex_assignment_audit.csv.",
         "5. Repeated observations are used for trajectories, not treated as independent rows in "
         "the inferential tests.",
@@ -858,7 +887,7 @@ def main() -> int:
         },
         "seed": args.seed,
         "bootstrap_repetitions": args.bootstrap,
-        "primary_cohort": "January_E1-E12",
+        "primary_cohort": "April_E1-E12",
         "primary_days": list(PRIMARY_DAYS),
         "sex": TARGET_SEX,
         "conditions": list(CONDITIONS),
@@ -866,7 +895,7 @@ def main() -> int:
             condition: EXPECTED_CAGE_COUNTS[(TARGET_SEX, condition)]
             for condition in CONDITIONS
         },
-        "single_sex_gate": "all 12 January cages passed cross-source audit",
+        "single_sex_gate": "all 12 April cages passed cross-source audit",
         "experimental_unit": "cage",
         "endpoint": "Day 6",
         "omnibus": "ordinary equal-variance one-way ANOVA within sex/outcome",

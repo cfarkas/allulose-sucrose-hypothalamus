@@ -1,7 +1,7 @@
 {
   "schema": "apotome-figure-updates-v1",
-  "date": "2026-09-28",
-  "description": "Figures 1\u20135 and S1\u2013S8: English masters, English/Spanish individual panels, captions, source tables, analysis scripts and reproduction instructions.",
+  "date": "2026-12-23",
+  "description": "Figures 1\u20135 and S1\u2013S8: English masters, English/Spanish individual panels, captions, source tables, analysis scripts and reproduction instructions. Provisional E1\u2013E12 calendar and Figure 2C image records. The dated laboratory log is pending.",
   "base_manifest_sha256": "df2ebb51339fdc3cc84dd8bbfb232647570d7e2cd0f12c19a5538ff7b7dd071d",
   "archived_figure_count": 10,
   "updated_figure_count": 4,
@@ -16,15 +16,15 @@
     },
     {
       "path": "Fig1/01_analyze_behavior_experiment1.py",
-      "sha256": "c041f3776563908d9534c5a2c97cf160e6bd53a74caaaac75bd0831f1376f6fd",
-      "size": 42840,
+      "sha256": "3acb2e280f15fe5bda555c42fea512073ae97cb0c6b16f8a0a5b7c519957899f",
+      "size": 44162,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "Fig1/02_make_figure_1_behavior.py",
-      "sha256": "f2aea7383ae1857aa9ad62e14cdb6946f19e577a2525d2b76e2ff18feef8b331",
-      "size": 42254,
+      "sha256": "75855f255c5016809f2ab1b44ed85c6abb8160fbcbf87e504e1c9b2bf0868ed4",
+      "size": 42236,
       "mode": "0644",
       "change": "updated"
     },
@@ -58,24 +58,24 @@
     },
     {
       "path": "Fig1/legends/Figure_1_behavior_experiment_1_LEGEND.txt",
-      "sha256": "daeebbabdb14d7a137c4aaaf94c80f9d3436bcabb2d5857c533142542c0e34d4",
-      "size": 2505,
+      "sha256": "e820c0b87029c8f12ccc305ec043b0ae4f3d24a691b2b0a8362c0aa41275f77f",
+      "size": 2493,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "Fig1/legends/Figure_1_behavior_experiment_1_LEGEND_spanish.txt",
-      "sha256": "c7984495ed461de63de43eeb392bf6c881bfb77231ace9e2f7529cf621fafccb",
+      "sha256": "5f100aef64e998c84c97bcb176ee9dead5d3566acfc31629aa9d8c58520b2842",
       "size": 1335,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "Fig1/legends/Figure_1_behavior_experiment_1_Panel_A_LEGEND.txt",
-      "sha256": "58228849678be858d4656e888110a5538002df129332ef13a71d2aa471755d4b",
-      "size": 472,
+      "sha256": "d519e43950507b0d11dc47ae382652776d4353159acabfb36bc1e9897907615e",
+      "size": 464,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "Fig1/legends/Figure_1_behavior_experiment_1_Panel_A_spanish_LEGEND.txt",
@@ -100,10 +100,10 @@
     },
     {
       "path": "Fig1/legends/Figure_1_behavior_experiment_1_Panel_C_LEGEND.txt",
-      "sha256": "109d46726492039606fd6680d5923ee566ce5bed84796a1764fdab20d8c730aa",
-      "size": 522,
+      "sha256": "aee99bae386777ed862dcd7d7e76c21f316f0c3e8942125a5808257fdb448765",
+      "size": 520,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "Fig1/legends/Figure_1_behavior_experiment_1_Panel_C_spanish_LEGEND.txt",
@@ -128,10 +128,10 @@
     },
     {
       "path": "Fig1/legends/Figure_1_behavior_experiment_1_caption.txt",
-      "sha256": "daeebbabdb14d7a137c4aaaf94c80f9d3436bcabb2d5857c533142542c0e34d4",
-      "size": 2505,
+      "sha256": "e820c0b87029c8f12ccc305ec043b0ae4f3d24a691b2b0a8362c0aa41275f77f",
+      "size": 2493,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "Fig1/panels/Figure_1_behavior_experiment_1_Panel_A.pdf",
@@ -247,17 +247,17 @@
     },
     {
       "path": "Fig1/provenance/FIGURE1_STATISTICAL_AUDIT.md",
-      "sha256": "fde8c580971aa50adf5e5b6d2ddaf828ef938b2b8c1f45d9900cc2b631e8cb06",
-      "size": 4825,
+      "sha256": "d8cd48ac60dd337eb792d00c7e534c30f89a5104e36b8a4c1f9e19f9bd733cf2",
+      "size": 4983,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "Fig1/provenance/Figure_1_behavior_experiment_1_manifest.json",
-      "sha256": "8f1b0b0b62b85e103866f8366699030f2358f0600d4c27c517e00e4d89ba4ee7",
-      "size": 6144,
+      "sha256": "27a3437f0b4ea50721b826a64ed31a775904e81fac7a2ed9110a9eea48030aad",
+      "size": 6503,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "Fig1/provenance/Figure_1_behavior_experiment_1_spanish_translation_receipt.json",
@@ -372,32 +372,39 @@
       "change": "unchanged"
     },
     {
-      "path": "Fig1/raw_data/RAW_DATA_MANIFEST.csv",
-      "sha256": "5dff8fdc0f1cf0c5965df1d9380b13048e90be661b098adf9bc99b82a9c0a1c2",
-      "size": 1284,
+      "path": "Fig1/provenance/Study_dates.csv",
+      "sha256": "e0b20aa3bdb3b0bb1df4d9d8c9645e2efe16c00b82c55b13231f5162b5f4a0c3",
+      "size": 1588,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "added"
+    },
+    {
+      "path": "Fig1/raw_data/RAW_DATA_MANIFEST.csv",
+      "sha256": "683de0550d57ca80c4dfce88f52b9b6fdc803e00213c175a2e4ec87cbb5bd49c",
+      "size": 895,
+      "mode": "0644",
+      "change": "updated"
     },
     {
       "path": "Fig1/raw_data/README.txt",
-      "sha256": "26c07fdb3bd895f1603ed490246046dc50057b333772c8ee4651fc754072df18",
-      "size": 800,
+      "sha256": "cff9c13c9b0c7d6cebaa4f484b720288cd38047443ff584c79dba7876cb0640c",
+      "size": 875,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "Fig1/raw_data/consumption.csv",
-      "sha256": "881d1db4c72e66faee9a464a360c2b8b4c9b274cbe201d8263a30f95f6f24823",
-      "size": 6630,
+      "sha256": "2ea073286c96ef8d1a4a74e2093be4d7a966382971412618147c7eb9422c9829",
+      "size": 14015,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "Fig1/raw_data/weights.csv",
-      "sha256": "c058f4695f9ae1417468a4cacaf58b79c98a46a12d5fbff5f7546b216894d1fa",
-      "size": 6605,
+      "sha256": "7abc584e521c0f92d79c73800da5bd163af9f6baee898e49213deeca6ed949b6",
+      "size": 14849,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "Fig1/source_data/Figure_1_behavior_experiment_1_sources.csv",
@@ -408,10 +415,10 @@
     },
     {
       "path": "Fig1/source_data/Figure_1_behavior_experiment_1_statistics.csv",
-      "sha256": "78600a1e298c4c895b2535bfb7f6f2e1ae76e6fc75deea449a426490f8f148d9",
-      "size": 3691,
+      "sha256": "38779876725837c006cd162834a92dac05a4bf1db3b6a97633d82f007a026b6a",
+      "size": 3659,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "Fig1/source_data/Figure_1_behavior_experiment_1_trajectory_confidence_intervals.csv",
@@ -457,17 +464,17 @@
     },
     {
       "path": "Fig1/source_data/sample_size_pilot/body_weight_cage_endpoint_values.csv",
-      "sha256": "77d86e87deaf45e7e806c2612a57ed6d2de708097f4c511fa21cb74e85683ea5",
-      "size": 1217,
+      "sha256": "2738167c12fa63938d8fcff4428b1d15eb808407d9b432a30791b19e8dabd2ad",
+      "size": 1193,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "added"
     },
     {
       "path": "Fig1/source_data/sample_size_pilot/consumption_primary_values.csv",
-      "sha256": "9fa78d7c456592b711d38ceb20f4e6eea84eae75d85ed6f518b936edd4068d4b",
-      "size": 5875,
+      "sha256": "c79af65cb7c5d20799e3eec9eeba53b16aeab1bbf017a4dd295f7aebdf078b12",
+      "size": 7950,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "added"
     },
     {
       "path": "Fig2/00_create_conda_envs.sh",
@@ -795,6 +802,13 @@
       "path": "Fig2/source_data/panel_C_field_manifest.csv",
       "sha256": "812e58c9546b351705bb6a3b4dc65e0da0bd111dae64aa18f16d2142d45c9dc4",
       "size": 17352,
+      "mode": "0644",
+      "change": "added"
+    },
+    {
+      "path": "Fig2/source_data/panel_C_image_dates.csv",
+      "sha256": "bb613c235552c35701f3116a56973dacec00c55b6f07ef5044cb8e438d998dc4",
+      "size": 1012,
       "mode": "0644",
       "change": "added"
     },
@@ -5588,15 +5602,15 @@
     },
     {
       "path": "FigS1/01_analyze_single_bottle_male.py",
-      "sha256": "9170b8d218cd0c84554c1b33ed38de3a6ccfb8e89ad1639e5a38a33ed0ba4375",
-      "size": 40900,
+      "sha256": "9fb5ef393e940e4c64a111212d975f047c329a29c31215848166c8874e66f0db",
+      "size": 42086,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "FigS1/02_make_figure_s1_male.py",
-      "sha256": "b832049f0526c0a63b8a771ed36d3d9903b3b803c25a62c1ff225f1f52661edb",
-      "size": 46796,
+      "sha256": "47d74a13e051707ccff68a4705ae418ad20fa9149fc3520c943014d368b46ee2",
+      "size": 46792,
       "mode": "0644",
       "change": "updated"
     },
@@ -5623,17 +5637,17 @@
     },
     {
       "path": "FigS1/legends/Figure_S1_single_bottle_male_LEGEND.txt",
-      "sha256": "2297c84e59aa06daa0e97f62163f244ddb76d8f254465737faea4db6071d9c5c",
-      "size": 1503,
+      "sha256": "d4e327502eaeecf11c2207f908895b4c509273727718f26b1f7d0748e8e18e4f",
+      "size": 1501,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "FigS1/legends/Figure_S1_single_bottle_male_LEGEND_spanish.txt",
-      "sha256": "43ff0ed59c990ca15cafe9ff19ba2f7fc4b0e4ddad97d225be800289352f160c",
+      "sha256": "2c5ab74b60512408a2496950cdca11d82b651712f2796619f572d7346b30b2fc",
       "size": 1230,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "FigS1/legends/Figure_S1_single_bottle_male_Panel_A_LEGEND.txt",
@@ -5693,10 +5707,10 @@
     },
     {
       "path": "FigS1/legends/Figure_S1_single_bottle_male_caption.txt",
-      "sha256": "2297c84e59aa06daa0e97f62163f244ddb76d8f254465737faea4db6071d9c5c",
-      "size": 1503,
+      "sha256": "d4e327502eaeecf11c2207f908895b4c509273727718f26b1f7d0748e8e18e4f",
+      "size": 1501,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "FigS1/panels/Figure_S1_single_bottle_male_Panel_A.pdf",
@@ -5812,10 +5826,10 @@
     },
     {
       "path": "FigS1/provenance/FIGURE_S1_AUDIT.md",
-      "sha256": "3c539e5dfcacfb3a9333d5d90fe3a60c97273382a709922dd10c64c5b85c7d17",
-      "size": 2935,
+      "sha256": "0d648b093da29b6b83ccc49e3b0fdcdcc0f30c6353ae0c858de8906ba92eb21a",
+      "size": 2929,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "FigS1/provenance/Figure_S1_single_bottle_male_manifest.json",
@@ -5923,6 +5937,34 @@
       "change": "unchanged"
     },
     {
+      "path": "FigS1/raw_data/RAW_DATA_MANIFEST.csv",
+      "sha256": "cb08ae09291119e09c5425b7fd10f0047010a10970f88b94554a2f7faa0fac1d",
+      "size": 899,
+      "mode": "0644",
+      "change": "updated"
+    },
+    {
+      "path": "FigS1/raw_data/README.txt",
+      "sha256": "00335995f5dd80f23400ed3fbc59748586df18ff88ef8e2a0f6faf9a11aa32bc",
+      "size": 876,
+      "mode": "0644",
+      "change": "updated"
+    },
+    {
+      "path": "FigS1/raw_data/consumption.csv",
+      "sha256": "2ea073286c96ef8d1a4a74e2093be4d7a966382971412618147c7eb9422c9829",
+      "size": 14015,
+      "mode": "0644",
+      "change": "updated"
+    },
+    {
+      "path": "FigS1/raw_data/weights.csv",
+      "sha256": "7abc584e521c0f92d79c73800da5bd163af9f6baee898e49213deeca6ed949b6",
+      "size": 14849,
+      "mode": "0644",
+      "change": "updated"
+    },
+    {
       "path": "FigS1/source_data/Figure_S1_single_bottle_male_cage_sex_assignment_audit.csv",
       "sha256": "6d2ece53fb1f157f72db00010cb17b002d8990d29729b9bf5d86d16a40801488",
       "size": 754,
@@ -5945,10 +5987,10 @@
     },
     {
       "path": "FigS1/source_data/Figure_S1_single_bottle_male_statistics.csv",
-      "sha256": "c01a158634c39b5985b25d58dd2a0da931b7df7e2b58c2c234be9f535feb5521",
-      "size": 4618,
+      "sha256": "049da1f2e2c937c963019c49afd22e191ee5770fd3352e83194b47cf023622c2",
+      "size": 4586,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "FigS1/source_data/Figure_S1_single_bottle_male_trajectory_confidence_intervals.csv",
@@ -5973,15 +6015,15 @@
     },
     {
       "path": "FigS2/01_analyze_single_bottle_female.py",
-      "sha256": "b512a55afc0e5abc82c698a6ca6cb423e791e4807e9665d22d89140546a77976",
-      "size": 40906,
+      "sha256": "ea0c65a49562b52cab29a60ddeb85012135e47a9ee1f7da50937ff430f38ad4b",
+      "size": 42092,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "FigS2/02_make_figure_s2_female.py",
-      "sha256": "4ec5e19d1a95f4d5618412f048270cc29813e6047b680ee62fdbb7a80bfd0567",
-      "size": 46893,
+      "sha256": "0d3e90c72e6c5465cc989b495d0cce20c52ed450743daf7f50a9a0e0895d39e4",
+      "size": 46889,
       "mode": "0644",
       "change": "updated"
     },
@@ -6008,17 +6050,17 @@
     },
     {
       "path": "FigS2/legends/Figure_S2_single_bottle_female_LEGEND.txt",
-      "sha256": "6d4d845987e68ce15eaaba2f233deca97e21213b762047c9e6c238857c241d56",
-      "size": 1737,
+      "sha256": "6006c65420fd8870688c9bec3691f79bb7b84fd0b6e221bfcb4677b716042186",
+      "size": 1735,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "FigS2/legends/Figure_S2_single_bottle_female_LEGEND_spanish.txt",
-      "sha256": "aa2f10902ccf1182d7e4751608bc64c25a3e7ce25ca4e46953d9b94f3437ef34",
+      "sha256": "b0e5d3dacd4dc12a152b6eb13d70be5b8cad09f6d7361f294ed79e7eddf95874",
       "size": 1225,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "FigS2/legends/Figure_S2_single_bottle_female_Panel_A_LEGEND.txt",
@@ -6078,10 +6120,10 @@
     },
     {
       "path": "FigS2/legends/Figure_S2_single_bottle_female_caption.txt",
-      "sha256": "6d4d845987e68ce15eaaba2f233deca97e21213b762047c9e6c238857c241d56",
-      "size": 1737,
+      "sha256": "6006c65420fd8870688c9bec3691f79bb7b84fd0b6e221bfcb4677b716042186",
+      "size": 1735,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "FigS2/panels/Figure_S2_single_bottle_female_Panel_A.pdf",
@@ -6197,10 +6239,10 @@
     },
     {
       "path": "FigS2/provenance/FIGURE_S2_AUDIT.md",
-      "sha256": "1af3495744c1f058c9f1bbf14dcc7839d25a8500f09cc26ceaee4e51bf56a106",
-      "size": 3085,
+      "sha256": "820a30a99eb4244f48ddf3c0949f489029d8263faff78ea59f34903de470be20",
+      "size": 3079,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "FigS2/provenance/Figure_S2_single_bottle_female_manifest.json",
@@ -6308,6 +6350,34 @@
       "change": "unchanged"
     },
     {
+      "path": "FigS2/raw_data/RAW_DATA_MANIFEST.csv",
+      "sha256": "6c3186cb95fb50806f2fe39970f9ff702b7ee22ddf0befd61d89b44de173955e",
+      "size": 899,
+      "mode": "0644",
+      "change": "updated"
+    },
+    {
+      "path": "FigS2/raw_data/README.txt",
+      "sha256": "11fb203d91ef941753b95c1111e8751b9569b60af8c78efca03db7824d13143a",
+      "size": 876,
+      "mode": "0644",
+      "change": "updated"
+    },
+    {
+      "path": "FigS2/raw_data/consumption.csv",
+      "sha256": "2ea073286c96ef8d1a4a74e2093be4d7a966382971412618147c7eb9422c9829",
+      "size": 14015,
+      "mode": "0644",
+      "change": "updated"
+    },
+    {
+      "path": "FigS2/raw_data/weights.csv",
+      "sha256": "7abc584e521c0f92d79c73800da5bd163af9f6baee898e49213deeca6ed949b6",
+      "size": 14849,
+      "mode": "0644",
+      "change": "updated"
+    },
+    {
       "path": "FigS2/source_data/Figure_S2_single_bottle_female_cage_sex_assignment_audit.csv",
       "sha256": "de12fdb3d7b4dfa85c1bdf16bc8bcbd7943e1aeb1e6c8f0531d7bd0026108ff5",
       "size": 651,
@@ -6330,10 +6400,10 @@
     },
     {
       "path": "FigS2/source_data/Figure_S2_single_bottle_female_statistics.csv",
-      "sha256": "72b54ce072a290d6be66038c9c223f558bb5058968577cc7c25268606cc29d93",
-      "size": 4468,
+      "sha256": "016478bbab48287f4c3e5cf426872af24959c98c04542f042e3d53a17159628a",
+      "size": 4436,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "FigS2/source_data/Figure_S2_single_bottle_female_trajectory_confidence_intervals.csv",
@@ -9396,15 +9466,15 @@
     },
     {
       "path": "scripts/Fig1/01_analyze_behavior_experiment1.py",
-      "sha256": "c041f3776563908d9534c5a2c97cf160e6bd53a74caaaac75bd0831f1376f6fd",
-      "size": 42840,
+      "sha256": "3acb2e280f15fe5bda555c42fea512073ae97cb0c6b16f8a0a5b7c519957899f",
+      "size": 44162,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "scripts/Fig1/02_make_figure_1_behavior.py",
-      "sha256": "f2aea7383ae1857aa9ad62e14cdb6946f19e577a2525d2b76e2ff18feef8b331",
-      "size": 42254,
+      "sha256": "75855f255c5016809f2ab1b44ed85c6abb8160fbcbf87e504e1c9b2bf0868ed4",
+      "size": 42236,
       "mode": "0644",
       "change": "updated"
     },
@@ -9753,15 +9823,15 @@
     },
     {
       "path": "scripts/FigS1/01_analyze_single_bottle_male.py",
-      "sha256": "9170b8d218cd0c84554c1b33ed38de3a6ccfb8e89ad1639e5a38a33ed0ba4375",
-      "size": 40900,
+      "sha256": "9fb5ef393e940e4c64a111212d975f047c329a29c31215848166c8874e66f0db",
+      "size": 42086,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "scripts/FigS1/02_make_figure_s1_male.py",
-      "sha256": "b832049f0526c0a63b8a771ed36d3d9903b3b803c25a62c1ff225f1f52661edb",
-      "size": 46796,
+      "sha256": "47d74a13e051707ccff68a4705ae418ad20fa9149fc3520c943014d368b46ee2",
+      "size": 46792,
       "mode": "0644",
       "change": "updated"
     },
@@ -9774,15 +9844,15 @@
     },
     {
       "path": "scripts/FigS2/01_analyze_single_bottle_female.py",
-      "sha256": "b512a55afc0e5abc82c698a6ca6cb423e791e4807e9665d22d89140546a77976",
-      "size": 40906,
+      "sha256": "ea0c65a49562b52cab29a60ddeb85012135e47a9ee1f7da50937ff430f38ad4b",
+      "size": 42092,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "scripts/FigS2/02_make_figure_s2_female.py",
-      "sha256": "4ec5e19d1a95f4d5618412f048270cc29813e6047b680ee62fdbb7a80bfd0567",
-      "size": 46893,
+      "sha256": "0d3e90c72e6c5465cc989b495d0cce20c52ed450743daf7f50a9a0e0895d39e4",
+      "size": 46889,
       "mode": "0644",
       "change": "updated"
     },

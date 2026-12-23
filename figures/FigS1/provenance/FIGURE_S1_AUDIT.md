@@ -2,12 +2,12 @@
 
 ## Decision
 
-Figure S1 is an exploratory sex-stratified companion to Figure 1. It repeats the January single-bottle outcomes within male cages. It is not a treatment-by-sex interaction analysis and must not be interpreted as evidence that a treatment effect differs between sexes.
+Figure S1 is an exploratory sex-stratified companion to Figure 1. It repeats the April single-bottle outcomes within male cages. It is not a treatment-by-sex interaction analysis and must not be interpreted as evidence that a treatment effect differs between sexes.
 
 ## Eligibility of cage-level consumption for sex stratification
 
 - All 7 included male cages contain one recorded sex in the bottle-volume file and one recorded sex among primary weight mice.
-- Sex and treatment agree across the consumption and primary body-weight sources for every January cage. Therefore cage consumption can be labeled by cage sex without assigning a shared bottle measurement to individual mice.
+- Sex and treatment agree across the consumption and primary body-weight sources for every April cage. Therefore cage consumption can be labeled by cage sex without assigning a shared bottle measurement to individual mice.
 - Consumption is calculated from cage-bottle volume change and can include unmeasured leakage or evaporation; it is not individual intake.
 
 ## Experimental unit and sample sizes
@@ -27,7 +27,7 @@ Figure S1 is an exploratory sex-stratified companion to Figure 1. It repeats the
 1. Treatment randomization documentation was not found, so label exchangeability is an assumption and all p values are exploratory.
 2. Within-sex cage counts are extremely small. Exact p values have low resolution and bootstrap intervals with two or three cages are descriptive and unstable.
 3. No treatment-by-sex interaction is estimated or tested. Comparing significance in females with significance in males would be invalid.
-4. Sex is assigned at cage level only because every January cage passed the single-sex cross-source audit recorded in cage_sex_assignment_audit.csv.
+4. Sex is assigned at cage level only because every April cage passed the single-sex cross-source audit recorded in cage_sex_assignment_audit.csv.
 5. Repeated observations are used for trajectories, not treated as independent rows in the inferential tests.
 6. All valid prespecified-window observations are retained; no IQR deletion is used.
 

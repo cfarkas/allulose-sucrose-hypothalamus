@@ -2,17 +2,17 @@
 
 ## Decision
 
-Figure 1 is an exploratory January-cohort analysis. It does not reproduce the legacy pooled-cohort MANOVA, row-level OLS, PCA, LDA, or HC3 mouse-level inference. Repeated rows are used for trajectories; each inferential endpoint contributes exactly one value per cage.
+Figure 1 is an exploratory April-cohort analysis. It does not reproduce the legacy pooled-cohort MANOVA, row-level OLS, PCA, LDA, or HC3 mouse-level inference. Repeated rows are used for trajectories; each inferential endpoint contributes exactly one value per cage.
 
 ## Cohorts and source integrity
 
-- January cohort: E1-E12, dated January 13-22, 2025. Primary window is Day 1, 3, and 6 (January 13, 15, and 17).
-- August add-on: E13/E14, dated August 18, 21, and 24, 2025. It contains 6 consumption-table rows, all Bottle_Weight, and 18 mouse-weight rows. It contains zero measured Bottle_Volume rows and is not pooled with January.
+- E1-E12: author-reported start on 2 April 2026, with readings on 3, 5, 7, 10 and 12 April. The first three readings retain analysis labels 1, 3 and 6. The dated laboratory log is pending. RecordedDate preserves the source calendar.
+- August add-on: E13/E14, dated August 18, 21, and 24, 2025. It contains 6 consumption-table rows, all Bottle_Weight, and 18 mouse-weight rows. It contains zero measured Bottle_Volume rows and is not pooled with April.
 - The raw consumption CSV contains 0 measured zero values. The apparent August zero-volume/intake values in the legacy combined output were join/fill artifacts: absent Bottle_Volume was converted to zero. This pipeline never imputes absent bottle volume.
 - E9 is retained: 3 primary rows for one mouse, with genotype explicitly represented as Unknown. The consumption file separately labels its volume record NPY, so the cross-file genotype conflict is preserved rather than guessed away.
-- Author clarification (8 September 2026): FR5-4 was transferred from allulose cage E2 to water-control cage E10 for dehydration on 17 January, after the day-6 measurement. Both cage records identify the same animal. The primary window retains its pre-transfer allulose observations; later observations are flagged as post-transfer. E10/FR6-2, originally labelled Control, is reconciled to Water. The original CSV and source labels are retained.
+- Author clarification (8 September 2026): FR5-4 was transferred from allulose cage E2 to water-control cage E10 for dehydration after the day-6 reading (7 April 2026 on the provisional calendar). Both cage records identify the same animal. The primary window retains its pre-transfer allulose observations; later observations are flagged as post-transfer. E10/FR6-2, originally labelled Control, is reconciled to Water. RecordedDate preserves the archived dates. Source labels are retained.
 - Cages containing multiple mouse-level treatment labels are flagged in cage_design_and_size_qc.csv. For the body-weight endpoint, only valid rows matching the cage bottle treatment enter the cage-balanced primary summary.
-- There are 8 nonpositive/missing weight rows. They are flagged as invalid and never interpreted as 0-g mice. None is needed to complete the January Day 1/3/6 primary series.
+- There are 8 nonpositive/missing weight rows. They are flagged as invalid and never interpreted as 0-g mice. None is needed to complete the April Day 1/3/6 primary series.
 
 ## Consumption (panels A-B)
 
@@ -32,7 +32,7 @@ Figure 1 is an exploratory January-cohort analysis. It does not reproduce the le
 
 ## Design limitations and interpretation
 
-1. Historical nominal cage sizes disagree with observed January weight-record subject counts for E4, E9, E10, E11, E12. Consequently, cage-total consumption is primary; nominal per-mouse results are sensitivity only.
+1. Historical nominal cage sizes disagree with observed April weight-record subject counts for E4, E9, E10, E11, E12. Consequently, cage-total consumption is primary; nominal per-mouse results are sensitivity only.
 2. Treatment allocation/randomization documentation was not found. Exact label-permutation p values therefore rely on exchangeability and are exploratory, not proof from a documented randomized design.
 3. There are only 3-5 cages per treatment. Bootstrap intervals are descriptive, and exact p values are discrete.
 4. Sex and genotype are sparse, imbalanced, and partly confounded with cage/treatment. No treatment-by-sex/genotype claim is supported here.

@@ -610,7 +610,7 @@ def write_spanish_panel_legends(output_dir: Path) -> None:
         f"Figura {FIGURE_NUMBER}. Experimento de una sola botella, grupo {sex_es} "
         "(análisis exploratorio).\n\n"
         + "\n".join(f"({letter}) {panels[letter]}" for letter in "ABCD")
-        + f"\n\nTodas las jaulas de enero fueron verificadas como de un solo sexo; "
+        + f"\n\nTodas las jaulas de abril fueron verificadas como de un solo sexo; "
           f"los tamaños por tratamiento son {cage_counts}. La jaula es la unidad "
           "experimental y de inferencia; los puntos de ratones en los paneles de peso "
           "son descriptivos. Los valores globales mostrados usan ANOVA de una vía, las "
@@ -726,7 +726,7 @@ def write_legends(output_dir: Path, statistics: pd.DataFrame) -> None:
     master = (
         f"Figure {FIGURE_NUMBER}. {TARGET_SEX} single bottle experiment (exploratory).\n\n"
         + "\n".join(f"({letter}) {panels[letter]}" for letter in "ABCD")
-        + "\n\nAll January cages were verified as single-sex in both source tables before the "
+        + "\n\nAll April cages were verified as single-sex in both source tables before the "
           f"cage-level bottle data were assigned to sex. {TARGET_SEX} cage N is "
           + ("Water 1, Sucrose 2, Allulose 2. " if TARGET_SEX == "Female" else
              "Water 2, Sucrose 3, Allulose 2. ")
@@ -778,7 +778,7 @@ def main() -> int:
     statistics = pd.read_csv(paths["statistics"])
     cage_audit = pd.read_csv(paths["cage_sex_audit"])
     if not cage_audit["eligible_for_sex_stratified_cage_analysis"].all():
-        raise ValueError("Renderer refused: not every January cage passed the single-sex gate")
+        raise ValueError("Renderer refused: not every April cage passed the single-sex gate")
     expected_counts = (
         {"Water": 1, "Sucrose": 2, "Allulose": 2}
         if TARGET_SEX == "Female" else {"Water": 2, "Sucrose": 3, "Allulose": 2}

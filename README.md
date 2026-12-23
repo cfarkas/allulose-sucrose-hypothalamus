@@ -11,6 +11,33 @@ human microglial labels and trained-model downloads. The workflow retrieves
 microscopy datasets from Zenodo and combines them with the figure graphics,
 analysis scripts and portable numerical inputs in this repository.
 
+## Study calendar
+
+This checkout applies the authors’ provisional correction to the single-bottle
+working tables for Figures 1, S1 and S2. The authors report the start of exposure
+as **2 April 2026**. The dated laboratory log is pending. The original dates are
+available beside the working dates in each CSV. The numerical observations and
+analysis windows are unchanged.
+
+| Event | Archived date | Author timeline | Analysis label |
+| --- | --- | --- | --- |
+| Start of exposure | 12 Jan 2025 | 2 Apr 2026 | No reading |
+| First reading | 13 Jan 2025 | 3 Apr 2026 | 1 |
+| Second reading | 15 Jan 2025 | 5 Apr 2026 | 3 |
+| Reading before the transfer of FR5-4 | 17 Jan 2025 | 7 Apr 2026 | 6 |
+| Follow-up | 20 Jan 2025 | 10 Apr 2026 | 9 |
+| Follow-up | 22 Jan 2025 | 12 Apr 2026 | 11 |
+
+The [study calendar](figures/Fig1/provenance/Study_dates.csv) also covers the
+separate August 2025 water series and the October–November 2025 two-bottle
+experiment. Both retain their recorded dates.
+
+The authors identify **15 April 2026** as the start of the Figure 2C series.
+The [three image records](figures/Fig2/source_data/panel_C_image_dates.csv)
+retain the microscope timestamps and file hashes. Individual collection and
+imaging dates remain unresolved. The source CZI files and published Zenodo
+records are unchanged. Existing release receipts describe the earlier analysis.
+
 ## 1. Prepare your computer
 
 Use a computer with:
