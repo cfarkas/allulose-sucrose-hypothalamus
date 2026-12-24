@@ -1,7 +1,7 @@
 {
   "schema": "apotome-figure-updates-v1",
-  "date": "2026-12-23",
-  "description": "Figures 1\u20135 and S1\u2013S8: English masters, English/Spanish individual panels, captions, source tables, analysis scripts and reproduction instructions. Provisional E1\u2013E12 calendar and Figure 2C image records. The dated laboratory log is pending.",
+  "date": "2026-12-24",
+  "description": "Figures 1\u20135 and S1\u2013S8: English masters, English/Spanish individual panels, captions, source tables, analysis scripts and reproduction instructions. Provisional E1\u2013E12 calendar and Figure 2C image records. The dated laboratory log is pending. RecordedDate now uses the working calendar. Includes Hoja 2 weight corrections and the confirmed NPY-M date.",
   "base_manifest_sha256": "df2ebb51339fdc3cc84dd8bbfb232647570d7e2cd0f12c19a5538ff7b7dd071d",
   "archived_figure_count": 10,
   "updated_figure_count": 4,
@@ -16,8 +16,8 @@
     },
     {
       "path": "Fig1/01_analyze_behavior_experiment1.py",
-      "sha256": "3acb2e280f15fe5bda555c42fea512073ae97cb0c6b16f8a0a5b7c519957899f",
-      "size": 44162,
+      "sha256": "dd551bd8e97e3eccf65daf5f7c4343cb6e7203b6bc3bad22f02b4f35528df94b",
+      "size": 44366,
       "mode": "0644",
       "change": "updated"
     },
@@ -247,8 +247,8 @@
     },
     {
       "path": "Fig1/provenance/FIGURE1_STATISTICAL_AUDIT.md",
-      "sha256": "d8cd48ac60dd337eb792d00c7e534c30f89a5104e36b8a4c1f9e19f9bd733cf2",
-      "size": 4983,
+      "sha256": "f97231ced6e15bb543798e074b6e5a2a0b97d66b8129b19803c54a7ab6677c6c",
+      "size": 4989,
       "mode": "0644",
       "change": "updated"
     },
@@ -380,28 +380,28 @@
     },
     {
       "path": "Fig1/raw_data/RAW_DATA_MANIFEST.csv",
-      "sha256": "683de0550d57ca80c4dfce88f52b9b6fdc803e00213c175a2e4ec87cbb5bd49c",
-      "size": 895,
+      "sha256": "70c770304eb8558cf54af7dca280a371146d5a429b4e79708fbd7d15ec935696",
+      "size": 939,
       "mode": "0644",
       "change": "updated"
     },
     {
       "path": "Fig1/raw_data/README.txt",
-      "sha256": "cff9c13c9b0c7d6cebaa4f484b720288cd38047443ff584c79dba7876cb0640c",
-      "size": 875,
+      "sha256": "1a2ebec9403b8806e5537c183ec95ac4802ce08cbf11f01bf5842f96578ae083",
+      "size": 948,
       "mode": "0644",
       "change": "updated"
     },
     {
       "path": "Fig1/raw_data/consumption.csv",
-      "sha256": "2ea073286c96ef8d1a4a74e2093be4d7a966382971412618147c7eb9422c9829",
+      "sha256": "e8166e7be39d415f0cca44b1ed63dfa7a5471e7ab5cf5432c295d358271bc29a",
       "size": 14015,
       "mode": "0644",
       "change": "updated"
     },
     {
       "path": "Fig1/raw_data/weights.csv",
-      "sha256": "7abc584e521c0f92d79c73800da5bd163af9f6baee898e49213deeca6ed949b6",
+      "sha256": "f6e121a113a8a1414c9162e8ebcaf96b9deb11affcc9271d75a453e4a0fbe3ac",
       "size": 14849,
       "mode": "0644",
       "change": "updated"
@@ -471,7 +471,7 @@
     },
     {
       "path": "Fig1/source_data/sample_size_pilot/consumption_primary_values.csv",
-      "sha256": "c79af65cb7c5d20799e3eec9eeba53b16aeab1bbf017a4dd295f7aebdf078b12",
+      "sha256": "25d9d4cb2d61d357f2d485dc3f4f6469427bd9d2bc964e4006c418fa830de2d7",
       "size": 7950,
       "mode": "0644",
       "change": "added"
@@ -5602,8 +5602,8 @@
     },
     {
       "path": "FigS1/01_analyze_single_bottle_male.py",
-      "sha256": "9fb5ef393e940e4c64a111212d975f047c329a29c31215848166c8874e66f0db",
-      "size": 42086,
+      "sha256": "18d97cda0f4093be75085c63f878f9137f264a3912d792ff7a1c5f53d67a0382",
+      "size": 42284,
       "mode": "0644",
       "change": "updated"
     },
@@ -5938,28 +5938,28 @@
     },
     {
       "path": "FigS1/raw_data/RAW_DATA_MANIFEST.csv",
-      "sha256": "cb08ae09291119e09c5425b7fd10f0047010a10970f88b94554a2f7faa0fac1d",
-      "size": 899,
+      "sha256": "085bf2d5978b0f2d49e3df0f2ca547b692e9ffebe0634be8ea6a13873f1e1707",
+      "size": 943,
       "mode": "0644",
       "change": "updated"
     },
     {
       "path": "FigS1/raw_data/README.txt",
-      "sha256": "00335995f5dd80f23400ed3fbc59748586df18ff88ef8e2a0f6faf9a11aa32bc",
-      "size": 876,
+      "sha256": "e141051584b45f83eda21349f9db4a8819cf99d34e9a34cdfbe23e89478081f1",
+      "size": 949,
       "mode": "0644",
       "change": "updated"
     },
     {
       "path": "FigS1/raw_data/consumption.csv",
-      "sha256": "2ea073286c96ef8d1a4a74e2093be4d7a966382971412618147c7eb9422c9829",
+      "sha256": "e8166e7be39d415f0cca44b1ed63dfa7a5471e7ab5cf5432c295d358271bc29a",
       "size": 14015,
       "mode": "0644",
       "change": "updated"
     },
     {
       "path": "FigS1/raw_data/weights.csv",
-      "sha256": "7abc584e521c0f92d79c73800da5bd163af9f6baee898e49213deeca6ed949b6",
+      "sha256": "f6e121a113a8a1414c9162e8ebcaf96b9deb11affcc9271d75a453e4a0fbe3ac",
       "size": 14849,
       "mode": "0644",
       "change": "updated"
@@ -6015,8 +6015,8 @@
     },
     {
       "path": "FigS2/01_analyze_single_bottle_female.py",
-      "sha256": "ea0c65a49562b52cab29a60ddeb85012135e47a9ee1f7da50937ff430f38ad4b",
-      "size": 42092,
+      "sha256": "31dc5d1197af199fb934e751d399337545f301d2ab92072fc0a2b77248e590f6",
+      "size": 42290,
       "mode": "0644",
       "change": "updated"
     },
@@ -6351,28 +6351,28 @@
     },
     {
       "path": "FigS2/raw_data/RAW_DATA_MANIFEST.csv",
-      "sha256": "6c3186cb95fb50806f2fe39970f9ff702b7ee22ddf0befd61d89b44de173955e",
-      "size": 899,
+      "sha256": "9813bcf2d13cc5831e1488692bd2862e1ae83f0c85cd35b1acbd5001c5416fd8",
+      "size": 943,
       "mode": "0644",
       "change": "updated"
     },
     {
       "path": "FigS2/raw_data/README.txt",
-      "sha256": "11fb203d91ef941753b95c1111e8751b9569b60af8c78efca03db7824d13143a",
-      "size": 876,
+      "sha256": "df1a299e261233321c566bf8ed5cc1ccd26ec1db02277835ebbc35837716c49a",
+      "size": 949,
       "mode": "0644",
       "change": "updated"
     },
     {
       "path": "FigS2/raw_data/consumption.csv",
-      "sha256": "2ea073286c96ef8d1a4a74e2093be4d7a966382971412618147c7eb9422c9829",
+      "sha256": "e8166e7be39d415f0cca44b1ed63dfa7a5471e7ab5cf5432c295d358271bc29a",
       "size": 14015,
       "mode": "0644",
       "change": "updated"
     },
     {
       "path": "FigS2/raw_data/weights.csv",
-      "sha256": "7abc584e521c0f92d79c73800da5bd163af9f6baee898e49213deeca6ed949b6",
+      "sha256": "f6e121a113a8a1414c9162e8ebcaf96b9deb11affcc9271d75a453e4a0fbe3ac",
       "size": 14849,
       "mode": "0644",
       "change": "updated"
@@ -7079,10 +7079,10 @@
     },
     {
       "path": "FigS4/README.txt",
-      "sha256": "a48fefd924b212e118480eb38ba63676e623c2b2f9672437872b70ea4a685306",
-      "size": 2035,
+      "sha256": "907b39dbd37672c82b06cf7d19607878d510f6bcb8ca27e3fa395b0b10c96840",
+      "size": 2471,
       "mode": "0644",
-      "change": "added"
+      "change": "updated"
     },
     {
       "path": "FigS4/legends/Figure_S4_behavior_preference_LEGEND.txt",
@@ -7372,6 +7372,13 @@
       "change": "added"
     },
     {
+      "path": "FigS4/source_data/Hoja_2_weight_corrections.csv",
+      "sha256": "27bb0336a290bec9c0901aac5d90ce447bddc2f296056dc213ba8e006127e8e9",
+      "size": 1729,
+      "mode": "0644",
+      "change": "added"
+    },
+    {
       "path": "FigS4/spanish_panel_text.py",
       "sha256": "bb26de2bd5ca9057e50ff5c157c30a98b2a063c14caa0c38015f20ba3d4d4012",
       "size": 4519,
@@ -7387,10 +7394,10 @@
     },
     {
       "path": "FigS5/01_export_czi_zstacks.py",
-      "sha256": "3849db2f99090bd145b56977867a3e0f63ae818a7723d2179f78a2ceb3d71973",
-      "size": 33754,
+      "sha256": "0c37a190a037224b685c67b78827ddc0f9533ffea945a14508f334159ce816b5",
+      "size": 34063,
       "mode": "0755",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "FigS5/02_july_cfos_acth_clip_human_in_loop.py",
@@ -7429,10 +7436,10 @@
     },
     {
       "path": "FigS5/06_include_npy_m.py",
-      "sha256": "ae68a2689c7d4be713592c40abce61d9cfad14573d3509d1b6ce5e164b5b11b9",
-      "size": 3794,
+      "sha256": "0c85f9ef22163934fc7579d53b068db2618d6a8a4611019444d7e835338b1ec3",
+      "size": 4261,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "added"
     },
     {
       "path": "FigS5/Figure_S5.pdf",
@@ -7450,8 +7457,8 @@
     },
     {
       "path": "FigS5/README.txt",
-      "sha256": "3a92ef5e8e1597f0312ad29cdc2f10d1c172d47e5ae2b0270e924f808b867d63",
-      "size": 2681,
+      "sha256": "f0bccc2c465393446cbd8bf5a758ee372860163dff38e44c9a15d42006bef5b8",
+      "size": 3042,
       "mode": "0644",
       "change": "updated"
     },
@@ -8206,10 +8213,10 @@
     },
     {
       "path": "FigS5/provenance/inclusion_NPY_M_20260908/INCLUSION_RECEIPT.json",
-      "sha256": "f3a7becbc8f834f34cabde3d7292e25d840d83a7608106bc85d40618d58853ac",
-      "size": 958,
+      "sha256": "8bec48bebd4af5f6c5298a4ee4b18fdf09c134ccc55fe775e264ae51488c7722",
+      "size": 1195,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "added"
     },
     {
       "path": "FigS5/provenance/inclusion_NPY_M_20260908/channel_map.csv",
@@ -8220,10 +8227,10 @@
     },
     {
       "path": "FigS5/provenance/inclusion_NPY_M_20260908/sample_manifest.csv",
-      "sha256": "d6e11ed2731a0b5425fab4039809da17404d56afbccbc701b6680f133908a10c",
+      "sha256": "e07295acfc75b71f4447722f2f54db305c00f56240151f17ec7255b2a3762622",
       "size": 5299,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "added"
     },
     {
       "path": "FigS5/provenance/inclusion_NPY_M_20260908/wt_only_reference/REFERENCE_RECEIPT.json",
@@ -8266,6 +8273,13 @@
       "size": 10293,
       "mode": "0644",
       "change": "unchanged"
+    },
+    {
+      "path": "FigS5/source_data/NPY_M_acquisition_date.csv",
+      "sha256": "60bc3a08914c8bc6f103b89727b23bfdc43c98af57d3fe6cb307171b4d91820e",
+      "size": 366,
+      "mode": "0644",
+      "change": "added"
     },
     {
       "path": "FigS5/source_data/WT_only_region_values.csv",
@@ -9466,8 +9480,8 @@
     },
     {
       "path": "scripts/Fig1/01_analyze_behavior_experiment1.py",
-      "sha256": "3acb2e280f15fe5bda555c42fea512073ae97cb0c6b16f8a0a5b7c519957899f",
-      "size": 44162,
+      "sha256": "dd551bd8e97e3eccf65daf5f7c4343cb6e7203b6bc3bad22f02b4f35528df94b",
+      "size": 44366,
       "mode": "0644",
       "change": "updated"
     },
@@ -9823,8 +9837,8 @@
     },
     {
       "path": "scripts/FigS1/01_analyze_single_bottle_male.py",
-      "sha256": "9fb5ef393e940e4c64a111212d975f047c329a29c31215848166c8874e66f0db",
-      "size": 42086,
+      "sha256": "18d97cda0f4093be75085c63f878f9137f264a3912d792ff7a1c5f53d67a0382",
+      "size": 42284,
       "mode": "0644",
       "change": "updated"
     },
@@ -9844,8 +9858,8 @@
     },
     {
       "path": "scripts/FigS2/01_analyze_single_bottle_female.py",
-      "sha256": "ea0c65a49562b52cab29a60ddeb85012135e47a9ee1f7da50937ff430f38ad4b",
-      "size": 42092,
+      "sha256": "31dc5d1197af199fb934e751d399337545f301d2ab92072fc0a2b77248e590f6",
+      "size": 42290,
       "mode": "0644",
       "change": "updated"
     },
@@ -9956,10 +9970,10 @@
     },
     {
       "path": "scripts/FigS5/01_export_czi_zstacks.py",
-      "sha256": "3849db2f99090bd145b56977867a3e0f63ae818a7723d2179f78a2ceb3d71973",
-      "size": 33754,
+      "sha256": "0c37a190a037224b685c67b78827ddc0f9533ffea945a14508f334159ce816b5",
+      "size": 34063,
       "mode": "0755",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "scripts/FigS5/02_july_cfos_acth_clip_human_in_loop.py",
@@ -9998,10 +10012,10 @@
     },
     {
       "path": "scripts/FigS5/06_include_npy_m.py",
-      "sha256": "ae68a2689c7d4be713592c40abce61d9cfad14573d3509d1b6ce5e164b5b11b9",
-      "size": 3794,
+      "sha256": "0c85f9ef22163934fc7579d53b068db2618d6a8a4611019444d7e835338b1ec3",
+      "size": 4261,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "added"
     },
     {
       "path": "scripts/FigS6/01_make_figure_s6_microglia_classifier.py",

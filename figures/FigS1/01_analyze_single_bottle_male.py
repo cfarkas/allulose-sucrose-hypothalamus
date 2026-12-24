@@ -83,16 +83,20 @@ def working_dates(raw: pd.DataFrame) -> pd.Series:
     }
     active = raw["E"].isin(APRIL_CAGES)
     supplied = raw["Date"].astype(str)
-    if "RecordedDate" not in raw:
-        # Archived CSVs do not yet carry the second date column.
-        raw["RecordedDate"] = supplied
-        raw["DateBasis"] = np.where(
-            active, "Author timeline, dated laboratory log pending", "Recorded date confirmed unchanged"
-        )
-    recorded = raw["RecordedDate"].astype(str)
-    expected = recorded.where(~active, recorded.map(calendar))
-    if expected.isna().any() or not (supplied.eq(expected) | supplied.eq(recorded)).all():
-        raise ValueError("Unexpected date pair in the single-bottle inputs")
+    expected = supplied.where(~active, supplied.replace(calendar))
+    if not expected[active].isin(calendar.values()).all():
+        raise ValueError("Unrecognized E1-E12 date")
+    if "RecordedDate" in raw:
+        # Accept the preceding release, where RecordedDate held the source
+        # entry. Validate the pair before writing the current working date.
+        prior = raw["RecordedDate"].astype(str)
+        normalized = prior.where(~active, prior.replace(calendar))
+        if not normalized.eq(expected).all():
+            raise ValueError("Conflicting single-bottle date fields")
+    raw["RecordedDate"] = expected
+    raw["DateBasis"] = np.where(
+        active, "Author timeline, dated laboratory log pending", "Recorded date confirmed unchanged"
+    )
     return pd.to_datetime(expected, errors="raise")
 
 

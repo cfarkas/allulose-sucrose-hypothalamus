@@ -16,6 +16,10 @@ def main():
     selected=table['include_main_analysis'].astype(str).str.lower().isin(['true','1']) | table.acquisition_id.eq(acq)
     table=table.loc[selected].copy();assert len(table)==9 and table.acquisition_id.nunique()==9
     row=table.acquisition_id.eq(acq);assert row.sum()==1
+    # The acquisition key links to the archived images and stays stable.
+    if table.loc[row, 'date'].item() not in ('2026-07-10', '2026-07-06'):
+        raise ValueError('Unexpected source date for Figure S5 NPY-M')
+    table.loc[row, 'date'] = '2026-07-06'
     table.loc[row,'include_main_analysis']=True;table.loc[row,'exclusion_reason']=''
     table.loc[row,'assay_hint']='cFOS_ACTH_CLIP';table.loc[row,'channel_map_status']='CONFIRMED_BY_AUTHOR_20260908'
     table.loc[row,'provisional_marker_map']=json.dumps({'DAPI':'DAPI','AF488':'NPY','AF546':'ACTH_CLIP','AF633':'cFOS'})
@@ -34,6 +38,7 @@ def main():
         if 'notes' in channels:channels.loc[idx,'notes']='Author-confirmed four-channel mapping; NPY fluorescence is not the c-FOS channel in this animal.'
     table.to_csv(out/'sample_manifest.csv',index=False);channels.to_csv(out/'channel_map.csv',index=False)
     receipt={'schema':'figs5_NPY_M_author_inclusion_v1','date':'2026-09-08','author_instruction':'Include NPY-M','author_confirmed_channel_assignment':{'DAPI':'DAPI','AF488':'NPY-GFP','AF546':'ACTH/CLIP','AF633':'c-FOS'},'genotype':'NPY-Tg','sex':'male','condition':'Water','cohort_counts':table.condition.value_counts().to_dict(),'previous_exclusion':'NON_WT_COHORT_REQUIRES_SEPARATE_ANALYSIS','source_sha256':{str(p.relative_to(root)):sha(p) for p in [source/'sample_manifest.csv',source/'channel_map.csv']},'overlay_sha256':{p.name:sha(p) for p in [out/'sample_manifest.csv',out/'channel_map.csv']},'raw_data_unchanged':True}
+    receipt['acquisition_date_update'] = {'sample_id': 'NPY-M', 'acquisition_id': acq, 'date': '2026-07-06', 'basis': 'Author confirmation and CZI CreationDate. Folder label retained for image references.'}
     (out/'INCLUSION_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps({'cohort':receipt['cohort_counts'],'overlays':str(out)}))
 if __name__=='__main__':main()

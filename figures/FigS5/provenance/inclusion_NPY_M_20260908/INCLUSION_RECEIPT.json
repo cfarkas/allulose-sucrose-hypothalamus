@@ -22,8 +22,14 @@
     "FigS5/channel_tiffs/channel_map.csv": "b308c9fa588286697f7de307e4fbe0ff2d036cc64283c702238edfe0d8c4cb78"
   },
   "overlay_sha256": {
-    "sample_manifest.csv": "d6e11ed2731a0b5425fab4039809da17404d56afbccbc701b6680f133908a10c",
+    "sample_manifest.csv": "e07295acfc75b71f4447722f2f54db305c00f56240151f17ec7255b2a3762622",
     "channel_map.csv": "6f35fa9474e32caf0c0478b52c693036d2a42233449e006e8ab176d5108db4a1"
   },
-  "raw_data_unchanged": true
+  "raw_data_unchanged": true,
+  "acquisition_date_update": {
+    "sample_id": "NPY-M",
+    "acquisition_id": "2026-07-10_NPY-M_Water",
+    "date": "2026-07-06",
+    "basis": "Author confirmation and CZI CreationDate. Folder label retained for image references."
+  }
 }

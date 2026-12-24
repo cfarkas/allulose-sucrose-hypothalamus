@@ -15,9 +15,11 @@ analysis scripts and portable numerical inputs in this repository.
 
 This checkout applies the authors’ provisional correction to the single-bottle
 working tables for Figures 1, S1 and S2. The authors report the start of exposure
-as **2 April 2026**. The dated laboratory log is pending. The original dates are
-available beside the working dates in each CSV. The numerical observations and
-analysis windows are unchanged.
+as **2 April 2026**. The dated laboratory log is pending. In the working CSVs,
+`Date` and `RecordedDate` both use the author timeline. `DateBasis` identifies
+its verification status. The [calendar register](figures/Fig1/provenance/Study_dates.csv)
+retains the archived dates. The numerical observations and analysis windows
+are unchanged.
 
 | Event | Archived date | Author timeline | Analysis label |
 | --- | --- | --- | --- |
@@ -37,6 +39,17 @@ The [three image records](figures/Fig2/source_data/panel_C_image_dates.csv)
 retain the microscope timestamps and file hashes. Individual collection and
 imaging dates remain unresolved. The source CZI files and published Zenodo
 records are unchanged. Existing release receipts describe the earlier analysis.
+
+### Supplementary records
+
+The [Hoja 2 correction table](figures/FigS4/source_data/Hoja_2_weight_corrections.csv)
+identifies 16 weights stored as dates in the archived workbook. The Figure S4
+analysis uses Hoja 4 with validation against Hoja 3. Its results are unchanged.
+
+For Figure S5, the [NPY-M record](figures/FigS5/source_data/NPY_M_acquisition_date.csv)
+gives **6 July 2026** as the acquisition date confirmed by the authors. The
+original folder and acquisition ID retain their 10 July prefix for linking
+the images, masks and annotations.
 
 ## 1. Prepare your computer
 

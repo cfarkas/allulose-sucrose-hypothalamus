@@ -4,6 +4,13 @@ Figure S4 presents a two-bottle assay with eight cages and two mice per cage:
 2 Water, 3 Sucrose and 3 Allulose cages. Control cages receive two water bottles;
 the other cages receive water and the assigned sugar solution.
 
+The August 2025 water-only series in Hoja 2 has 16 weights that Excel
+interpreted as calendar dates in the archived workbook. The table
+source_data/Hoja_2_weight_corrections.csv lists the corresponding numeric
+weights, checked against the E13 and E14 records in Figure 1 and Table S2.
+The corrected working workbook preserves all observations in Hoja 3 and
+Hoja 4 used in this analysis. All 16 numerical analysis tables are unchanged.
+
 Panels
   A  Consumption from the bottle on the assigned-solution side.
   B  Water-bottle consumption.

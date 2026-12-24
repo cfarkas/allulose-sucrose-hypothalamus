@@ -9,6 +9,12 @@ The cohort has three animals per condition: eight wild-type animals and
 NPY-M, a male NPY-GFP animal in Water. NPY-M channels are DAPI, 488 NPY-GFP,
 546 ACTH/CLIP and 633 c-FOS. NPY-GFP is separate from the two endpoint markers.
 
+The authors confirmed 6 July 2026 as the acquisition date for NPY-M.
+The CZI creation timestamp is 2026-07-06T15:36:01. The original acquisition
+key 2026-07-10_NPY-M_Water retains the folder label so image, annotation
+and mask references remain valid. Use the date field of the sample manifest
+or source_data/NPY_M_acquisition_date.csv for the corrected date.
+
 Panels
   A–F  Microscopy, segmentation and ACTH/CLIP-associated cellular regions.
   G    c-FOS/DAPI fractions in ME and ARC.

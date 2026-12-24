@@ -1,0 +1,2 @@
+sample_id,acquisition_id,acquisition_date,source_folder_label,czi_creation_time,source_sha256,basis
+NPY-M,2026-07-10_NPY-M_Water,2026-07-06,2026-07-10,2026-07-06T15:36:01,0f0ba98b37c833a91c9e8abf88b97a85857509a40cf3f4423736259b60fd9048,Author confirmed the acquisition date. The date prefix in the historical identifier preserves the link to images and annotations.

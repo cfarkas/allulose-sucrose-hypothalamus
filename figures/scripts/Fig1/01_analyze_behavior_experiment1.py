@@ -78,16 +78,20 @@ def working_dates(raw: pd.DataFrame) -> pd.Series:
     }
     active = raw["E"].isin(APRIL_CAGES)
     supplied = raw["Date"].astype(str)
-    if "RecordedDate" not in raw:
-        # Archived CSVs do not yet carry the second date column.
-        raw["RecordedDate"] = supplied
-        raw["DateBasis"] = np.where(
-            active, "Author timeline, dated laboratory log pending", "Recorded date confirmed unchanged"
-        )
-    recorded = raw["RecordedDate"].astype(str)
-    expected = recorded.where(~active, recorded.map(calendar))
-    if expected.isna().any() or not (supplied.eq(expected) | supplied.eq(recorded)).all():
-        raise ValueError("Unexpected date pair in the single-bottle inputs")
+    expected = supplied.where(~active, supplied.replace(calendar))
+    if not expected[active].isin(calendar.values()).all():
+        raise ValueError("Unrecognized E1-E12 date")
+    if "RecordedDate" in raw:
+        # Accept the preceding release, where RecordedDate held the source
+        # entry. Validate the pair before writing the current working date.
+        prior = raw["RecordedDate"].astype(str)
+        normalized = prior.where(~active, prior.replace(calendar))
+        if not normalized.eq(expected).all():
+            raise ValueError("Conflicting single-bottle date fields")
+    raw["RecordedDate"] = expected
+    raw["DateBasis"] = np.where(
+        active, "Author timeline, dated laboratory log pending", "Recorded date confirmed unchanged"
+    )
     return pd.to_datetime(expected, errors="raise")
 
 
@@ -700,11 +704,11 @@ Figure 1 is an exploratory April-cohort analysis. It does not reproduce the lega
 
 ## Cohorts and source integrity
 
-- E1-E12: author-reported start on 2 April 2026, with readings on 3, 5, 7, 10 and 12 April. The first three readings retain analysis labels 1, 3 and 6. The dated laboratory log is pending. RecordedDate preserves the source calendar.
+- E1-E12: author-reported start on 2 April 2026, with readings on 3, 5, 7, 10 and 12 April. The first three readings retain analysis labels 1, 3 and 6. The dated laboratory log is pending. Study_dates.csv preserves the source calendar.
 - August add-on: E13/E14, dated August 18, 21, and 24, 2025. It contains {len(august_c)} consumption-table rows, all Bottle_Weight, and {len(august_w)} mouse-weight rows. It contains zero measured Bottle_Volume rows and is not pooled with April.
 - The raw consumption CSV contains {int(consumption_raw['measured_zero_value'].sum())} measured zero values. The apparent August zero-volume/intake values in the legacy combined output were join/fill artifacts: absent Bottle_Volume was converted to zero. This pipeline never imputes absent bottle volume.
 - E9 is retained: {e9_rows} primary rows for one mouse, with genotype explicitly represented as Unknown. The consumption file separately labels its volume record NPY, so the cross-file genotype conflict is preserved rather than guessed away.
-- Author clarification (8 September 2026): FR5-4 was transferred from allulose cage E2 to water-control cage E10 for dehydration after the day-6 reading (7 April 2026 on the provisional calendar). Both cage records identify the same animal. The primary window retains its pre-transfer allulose observations; later observations are flagged as post-transfer. E10/FR6-2, originally labelled Control, is reconciled to Water. RecordedDate preserves the archived dates. Source labels are retained.
+- Author clarification (8 September 2026): FR5-4 was transferred from allulose cage E2 to water-control cage E10 for dehydration after the day-6 reading (7 April 2026 on the provisional calendar). Both cage records identify the same animal. The primary window retains its pre-transfer allulose observations; later observations are flagged as post-transfer. E10/FR6-2, originally labelled Control, is reconciled to Water. Study_dates.csv preserves the archived dates. Source labels are retained.
 - Cages containing multiple mouse-level treatment labels are flagged in cage_design_and_size_qc.csv. For the body-weight endpoint, only valid rows matching the cage bottle treatment enter the cage-balanced primary summary.
 - There are {invalid_weights} nonpositive/missing weight rows. They are flagged as invalid and never interpreted as 0-g mice. None is needed to complete the April Day 1/3/6 primary series.
 

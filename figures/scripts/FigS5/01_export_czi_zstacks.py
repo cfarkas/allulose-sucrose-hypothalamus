@@ -160,8 +160,13 @@ def parse_identity(path: Path, root: Path) -> Dict[str, str]:
         genotype = "WT" if sanitized.group("genotype").lower() == "wt" else "NPY-Tg"
         condition = sanitized.group("condition").title()
         date = canonical_date(path.parent.name)
+        # The folder supplies the immutable acquisition key used by masks
+        # and annotations. NPY-M was acquired on 6 July (author and CZI).
+        acquired = date
+        if (sample_id, genotype, condition, date) == ("NPY-M", "NPY-Tg", "Water", "2026-07-10"):
+            acquired = "2026-07-06"
         return {
-            "date": date,
+            "date": acquired,
             "raw_label": label,
             "grouped_label": grouped_label,
             "sample_id": sample_id,

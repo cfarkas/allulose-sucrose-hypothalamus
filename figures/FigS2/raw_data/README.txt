@@ -1,8 +1,9 @@
 Working inputs for FigS2 | Single-bottle experiment
 
 These CSVs apply a correction reported by the authors. The original laboratory
-log is still required to verify it. Date gives the working calendar, RecordedDate
-retains the entry from the archived file and DateBasis identifies the source.
+log is still required to verify it. Date and RecordedDate both give the working date
+reported by the authors. DateBasis identifies the source and verification
+status. The separate Study_dates.csv register retains the archived dates.
 The archived dates for E1–E12 are in January 2025. The authors report a start
 on 2 April 2026 and readings on 3, 5, 7, 10 and 12 April. There was no reading
 on the start date. E13 and E14 remain in August 2025.

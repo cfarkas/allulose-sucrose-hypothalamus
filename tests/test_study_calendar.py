@@ -25,6 +25,8 @@ class StudyCalendar(unittest.TestCase):
             for row in calendar if row["series"].startswith("E1–E12")
         }
         self.assertEqual(revised["2025-01-12"], "2026-04-02")
+        original_by_date = {updated: source for source, updated in revised.items()}
+        self.assertEqual(len(original_by_date), len(revised))
         archive = json.loads((ROOT / "manifest.json").read_text())["tree"]["files"]
         hashes = {entry["path"]: entry["sha256"] for entry in archive}
         for figure in ("Fig1", "FigS1", "FigS2"):
@@ -53,14 +55,18 @@ class StudyCalendar(unittest.TestCase):
                         fields = body.split(b",", 8)
                         self.assertEqual(len(fields), 9)
                         column = 5 if name.endswith("weights.csv") else 4
-                        fields[column] = fields[7]
+                        self.assertEqual(fields[column], fields[7])
+                        working = fields[column].decode()
+                        fields[column] = original_by_date.get(working, working).encode()
                         source = b",".join(fields[:7])
                     original.extend(source + line[len(body):])
                 self.assertEqual(hashlib.sha256(original).hexdigest(), entry["source_sha256"])
                 for row in records(path):
                     if not row["E"].strip():
                         continue
-                    old, new = row["RecordedDate"], row["Date"]
+                    new = row["Date"]
+                    self.assertEqual(row["RecordedDate"], new)
+                    old = original_by_date.get(new, new)
                     if row["E"] in {"E13", "E14"}:
                         self.assertEqual(old, new)
                         water_only[new] += 1
@@ -86,3 +92,29 @@ class StudyCalendar(unittest.TestCase):
             self.assertTrue(row["recorded_acquisition_utc"].endswith("Z"))
             self.assertEqual(row["verified_individual_acquisition_date"], "")
             self.assertEqual(row["verified_individual_collection_date"], "")
+
+    def test_water_only_weight_cells(self):
+        source = {(r["E"], r["AnimalID"], r["Date"]): float(r["BodyWeight"])
+                  for r in records(FIGURES / "Fig1/raw_data/weights.csv")
+                  if r["E"] in ("E13", "E14")}
+        self.assertEqual(len(source), 18)
+        fixed = records(FIGURES / "FigS4/source_data/Hoja_2_weight_corrections.csv")
+        self.assertEqual(len(fixed), 16)
+        self.assertEqual(len({r["cell"] for r in fixed}), 16)
+        for row in fixed:
+            self.assertEqual(row["sheet"], "Hoja 2")
+            key = (row["cage"], row["animal"], row["reading_date"])
+            self.assertEqual(source[key], float(row["corrected_weight_g"]))
+
+    def test_npy_m_date_and_key(self):
+        folder = FIGURES / "FigS5"
+        mapped, = records(folder / "source_data/NPY_M_acquisition_date.csv")
+        samples = records(folder / "provenance/inclusion_NPY_M_20260908/sample_manifest.csv")
+        target, = [r for r in samples if r["sample_id"] == "NPY-M"]
+        self.assertEqual(len(samples), 9)
+        self.assertEqual(target["date"], "2026-07-06")
+        self.assertEqual(target["date"], mapped["acquisition_date"])
+        self.assertEqual(target["acquisition_id"], mapped["acquisition_id"])
+        self.assertEqual(target["acquisition_id"], "2026-07-10_NPY-M_Water")
+        self.assertEqual(Counter(r["date"] for r in samples),
+                         {"2026-07-06": 1, "2026-07-09": 5, "2026-07-10": 3})
