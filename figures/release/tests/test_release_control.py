@@ -40,7 +40,7 @@ class ReleaseControlTests(unittest.TestCase):
         )
         self.plan_path = RELEASE / "release_plan.json"
         self.audit_path = (
-            archive.local_input_path(PAPER, "manuscript_sources/PAPER_AUTHOR_PUBMED_AUDIT_20260830.json")
+            archive.local_input_path(PAPER, control.EXPECTED_AUTHOR_AUDIT)
         )
         self.plan = control.load_json(self.plan_path, "release plan")
         self.audit = control.load_json(self.audit_path, "author audit")

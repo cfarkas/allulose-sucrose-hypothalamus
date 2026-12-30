@@ -33,7 +33,7 @@ import build_archives as archives  # noqa: E402
 PLAN_SCHEMA = "apotome-public-release-plan-v1"
 APPROVALS_SCHEMA = "apotome-public-release-approvals-v1"
 REQUEST_SCHEMA = "apotome-public-release-request-v1"
-EXPECTED_AUTHOR_AUDIT = "manuscript_sources/PAPER_AUTHOR_PUBMED_AUDIT_20260830.json"
+EXPECTED_AUTHOR_AUDIT = "manuscript_sources/PAPER_AUTHOR_AUDIT_20261229.json"
 EXPECTED_ZENODO_NAMES = (
     "Segura, Nancy",
     "Azócar, Vinka",
@@ -44,7 +44,7 @@ EXPECTED_ZENODO_NAMES = (
     "Magdalena, Rocío",
     "Troncoso, Isidora",
     "Quiroz, Aracelly",
-    "Mennickent Barros, Daniela",
+    "Mennickent, Daniela",
     "Flores, Ricardo",
     "Espinoza, Francisca",
     "Recabal-Beyer, Antonia",
@@ -602,6 +602,7 @@ def prepare_request_document(
         {
             "name": row["zenodo_name"],
             "service_name": row["service_name"],
+            **({"affiliation": row["affiliation"]} if row.get("affiliation") else {}),
             "manuscript_display": row["display"],
             "order": row["order"],
             "corresponding": row["corresponding"],

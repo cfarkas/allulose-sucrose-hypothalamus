@@ -11,6 +11,15 @@ human microglial labels and trained-model downloads. The workflow retrieves
 microscopy datasets from Zenodo and combines them with the figure graphics,
 analysis scripts and portable numerical inputs in this repository.
 
+## Author information
+
+The manuscript credits **Daniela Mennickent** (D.M.) and **Ricardo Flores**
+(R.F.). Ricardo Flores is affiliated with Universidad San Sebastián, Chile.
+The 20-author manuscript and the original 18-creator data release have
+different author lists. The [release plan](release_plan.json) retains the
+original order with the updated name and affiliation. The four published
+Zenodo records retain their original metadata.
+
 ## Study calendar
 
 This checkout applies the authors’ provisional correction to the single-bottle

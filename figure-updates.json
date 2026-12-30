@@ -1,7 +1,7 @@
 {
   "schema": "apotome-figure-updates-v1",
-  "date": "2026-12-24",
-  "description": "Figures 1\u20135 and S1\u2013S8: English masters, English/Spanish individual panels, captions, source tables, analysis scripts and reproduction instructions. Provisional E1\u2013E12 calendar and Figure 2C image records. The dated laboratory log is pending. RecordedDate now uses the working calendar. Includes Hoja 2 weight corrections and the confirmed NPY-M date.",
+  "date": "2026-12-29",
+  "description": "Figures 1\u20135 and S1\u2013S8: English masters, English/Spanish individual panels, captions, source tables, analysis scripts and reproduction instructions. Provisional E1\u2013E12 calendar and Figure 2C image records. The dated laboratory log is pending. RecordedDate now uses the working calendar. Includes Hoja 2 weight corrections and the confirmed NPY-M date. Author name and institutional affiliation corrected in the working release metadata.",
   "base_manifest_sha256": "df2ebb51339fdc3cc84dd8bbfb232647570d7e2cd0f12c19a5538ff7b7dd071d",
   "archived_figure_count": 10,
   "updated_figure_count": 4,
@@ -9304,6 +9304,13 @@
       "change": "updated"
     },
     {
+      "path": "manuscript_sources/PAPER_AUTHOR_AUDIT_20261229.json",
+      "sha256": "a49341195f23721da18114c8f890103605bf264ebf4d93d933c05cf4fe93654c",
+      "size": 1811,
+      "mode": "0644",
+      "change": "added"
+    },
+    {
       "path": "release/README.md",
       "sha256": "1e90a401e637c9e5547e280cf2ebe303e6d0144410b57dbbf2791888da763209",
       "size": 11455,
@@ -9367,6 +9374,13 @@
       "change": "unchanged"
     },
     {
+      "path": "release/github_public/release_plan.json",
+      "sha256": "d47559a3cd002e170ee54841d82d0379b88f5d5c17f9b3980474c1cd3f78f858",
+      "size": 10581,
+      "mode": "0644",
+      "change": "updated"
+    },
+    {
       "path": "release/github_public/repository_tools.py",
       "sha256": "da3f4ffaf81959f3e41815fb48845b145c10517b04ac3579052a9de094f72d5c",
       "size": 27277,
@@ -9396,10 +9410,17 @@
     },
     {
       "path": "release/release_control.py",
-      "sha256": "7aa34b58c0471ac3dab134dae52838404a69ca36bf4ec98b4d26002cc37dbc50",
-      "size": 31353,
+      "sha256": "f94a4b113c182fb48858564e44307aa91d31593c7b92acbdcce1f8c4847ae502",
+      "size": 31426,
       "mode": "0755",
-      "change": "unchanged"
+      "change": "updated"
+    },
+    {
+      "path": "release/release_plan.json",
+      "sha256": "d47559a3cd002e170ee54841d82d0379b88f5d5c17f9b3980474c1cd3f78f858",
+      "size": 10581,
+      "mode": "0644",
+      "change": "updated"
     },
     {
       "path": "release/sanitize_docx_comments.py",
@@ -9445,10 +9466,10 @@
     },
     {
       "path": "release/tests/test_release_control.py",
-      "sha256": "46c56c9cd1e4b99b04b2d569be5a19ad2f75c7cb73c98b7cae6a3a25c62299b8",
-      "size": 14405,
+      "sha256": "bd385d9489cc967070582d08c58f2a0efb7c8a74c6567be2cac227c7a69f893c",
+      "size": 14374,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "release/tests/test_sanitize_docx_comments.py",
@@ -10446,10 +10467,10 @@
     },
     {
       "path": "scripts/utilities/13_complete_thesis_spanish.py",
-      "sha256": "b893839aba86b7ca418d93ab81cce3d897ced640ffb8c744772159897e63b296",
-      "size": 120621,
+      "sha256": "7c9457d46993779c0f8ea0c2de2a4d6b46a425d263f17f1a5a4f3ca9a08ae0bc",
+      "size": 120614,
       "mode": "0644",
-      "change": "unchanged"
+      "change": "updated"
     },
     {
       "path": "scripts/utilities/14_validate_thesis_format.py",

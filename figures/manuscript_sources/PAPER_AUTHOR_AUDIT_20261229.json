@@ -1,0 +1,82 @@
+{
+  "status": "reviewed",
+  "date": "2026-12-29",
+  "scope": "Name and affiliation correction in the original 18-creator release plan. The current manuscript and draft use their own 20-author byline. The published records are unchanged.",
+  "source_sha256": "aa39ec274e3655bdb0fa4adb13a5aa53d048b5424ea11f3df326dde009360c73",
+  "paper_title": "Oral allulose after prior familiarization is associated with a distinct spatial c-FOS/NPY profile without detectable POMC or glial activation in mice",
+  "authors": [
+    {
+      "order": 1,
+      "display": "Nancy Segura"
+    },
+    {
+      "order": 2,
+      "display": "Vinka Azócar"
+    },
+    {
+      "order": 3,
+      "display": "Claudia Aguilera"
+    },
+    {
+      "order": 4,
+      "display": "Constanza Sanhueza"
+    },
+    {
+      "order": 5,
+      "display": "Bastían Aravena"
+    },
+    {
+      "order": 6,
+      "display": "Rocío Casas"
+    },
+    {
+      "order": 7,
+      "display": "Rocío Magdalena"
+    },
+    {
+      "order": 8,
+      "display": "Isidora Troncoso"
+    },
+    {
+      "order": 9,
+      "display": "Aracelly Quiroz"
+    },
+    {
+      "order": 10,
+      "display": "Daniela Mennickent"
+    },
+    {
+      "order": 11,
+      "display": "Ricardo Flores",
+      "affiliation": "Universidad San Sebastián, Chile"
+    },
+    {
+      "order": 12,
+      "display": "Francisca Espinoza"
+    },
+    {
+      "order": 13,
+      "display": "Antonia Recabal-Beyer"
+    },
+    {
+      "order": 14,
+      "display": "Roberto Elizondo"
+    },
+    {
+      "order": 15,
+      "display": "Mauricio D Dorfmann"
+    },
+    {
+      "order": 16,
+      "display": "María de los Ángeles García"
+    },
+    {
+      "order": 17,
+      "display": "Valentina González-Pecchi"
+    },
+    {
+      "order": 18,
+      "display": "Carlos Farkas*"
+    }
+  ]
+}

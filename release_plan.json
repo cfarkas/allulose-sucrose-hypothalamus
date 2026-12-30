@@ -1,8 +1,8 @@
 {
   "schema": "apotome-public-release-plan-v1",
   "source_author_audit": {
-    "path": "manuscript_sources/PAPER_AUTHOR_PUBMED_AUDIT_20260830.json",
-    "sha256": "aa39ec274e3655bdb0fa4adb13a5aa53d048b5424ea11f3df326dde009360c73"
+    "path": "manuscript_sources/PAPER_AUTHOR_AUDIT_20261229.json",
+    "sha256": "a49341195f23721da18114c8f890103605bf264ebf4d93d933c05cf4fe93654c"
   },
   "manuscript": {
     "title": "Oral allulose after prior familiarization is associated with a distinct spatial c-FOS/NPY profile without detectable POMC or glial activation in mice",
@@ -72,9 +72,9 @@
       },
       {
         "order": 10,
-        "display": "Daniela Mennickent Barros",
-        "service_name": "Daniela Mennickent Barros",
-        "zenodo_name": "Mennickent Barros, Daniela",
+        "display": "Daniela Mennickent",
+        "service_name": "Daniela Mennickent",
+        "zenodo_name": "Mennickent, Daniela",
         "corresponding": false
       },
       {
@@ -82,7 +82,8 @@
         "display": "Ricardo Flores",
         "service_name": "Ricardo Flores",
         "zenodo_name": "Flores, Ricardo",
-        "corresponding": false
+        "corresponding": false,
+        "affiliation": "Universidad San Sebastián, Chile"
       },
       {
         "order": 12,

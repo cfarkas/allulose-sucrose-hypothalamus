@@ -69,7 +69,7 @@ PAPER_AUTHORS = [
     "Rocío Magdalena",
     "Isidora Troncoso",
     "Aracelly Quiroz",
-    "Daniela Mennickent Barros",
+    "Daniela Mennickent",
     "Ricardo Flores",
     "Francisca Espinoza",
     "Antonia Recabal-Beyer",
