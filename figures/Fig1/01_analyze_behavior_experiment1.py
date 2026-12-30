@@ -44,11 +44,11 @@ APRIL_CAGES = tuple(f"E{number}" for number in range(1, 13))
 AUGUST_CAGES = ("E13", "E14")
 PRIMARY_DAYS = (1, 3, 6)
 DATE_DAY_MAP = {
-    "2026-04-03": 1,
-    "2026-04-05": 3,
-    "2026-04-07": 6,
-    "2026-04-10": 9,
-    "2026-04-12": 11,
+    "2025-04-03": 1,
+    "2025-04-05": 3,
+    "2025-04-07": 6,
+    "2025-04-10": 9,
+    "2025-04-12": 11,
     "2025-08-18": 1,
     "2025-08-21": 3,
     "2025-08-24": 6,
@@ -63,18 +63,18 @@ NOMINAL_CAGE_SIZES = {
 
 
 def working_dates(raw: pd.DataFrame) -> pd.Series:
-    """Apply the authors' provisional calendar to E1-E12, once per row.
+    """Apply the authors' confirmed calendar to E1-E12, once per row.
 
-    The dated laboratory log is pending. Archived and revised CSVs are accepted.
+    The archived entries are dated January 2025. Archived and revised CSVs are accepted.
     See Fig1/provenance/Study_dates.csv for the distinction between exposure
     days and the historical analysis labels.
     """
     calendar = {
-        "2025-01-13": "2026-04-03",
-        "2025-01-15": "2026-04-05",
-        "2025-01-17": "2026-04-07",
-        "2025-01-20": "2026-04-10",
-        "2025-01-22": "2026-04-12",
+        "2025-01-13": "2025-04-03",
+        "2025-01-15": "2025-04-05",
+        "2025-01-17": "2025-04-07",
+        "2025-01-20": "2025-04-10",
+        "2025-01-22": "2025-04-12",
     }
     active = raw["E"].isin(APRIL_CAGES)
     supplied = raw["Date"].astype(str)
@@ -90,7 +90,7 @@ def working_dates(raw: pd.DataFrame) -> pd.Series:
             raise ValueError("Conflicting single-bottle date fields")
     raw["RecordedDate"] = expected
     raw["DateBasis"] = np.where(
-        active, "Author timeline, dated laboratory log pending", "Recorded date confirmed unchanged"
+        active, "Author-confirmed calendar, archived dates in Study_dates.csv", "Recorded date confirmed unchanged"
     )
     return pd.to_datetime(expected, errors="raise")
 
@@ -220,7 +220,7 @@ def normalize_treatment(series: pd.Series) -> pd.Series:
 
 def assign_cohort(cage: pd.Series, date: pd.Series) -> pd.Series:
     date_text = date.dt.strftime("%Y-%m-%d")
-    april = cage.isin(APRIL_CAGES) & date_text.str.startswith("2026-04", na=False)
+    april = cage.isin(APRIL_CAGES) & date_text.str.startswith("2025-04", na=False)
     august = cage.isin(AUGUST_CAGES) & date_text.str.startswith("2025-08", na=False)
     return pd.Series(
         np.select(
@@ -523,18 +523,18 @@ def prepare_weights(path: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFram
     raw["subject_id"] = raw["E"] + "|" + raw["AnimalID"]
     raw["Date"] = working_dates(raw)
     # Author clarification, 2026-09-08: FR5-4 moved E2 -> E10 for dehydration
-    # on 7 April 2026 AFTER the day-6 measurement. Keep source labels and records.
+    # on 7 April 2025 AFTER the day-6 measurement. Keep source labels and records.
     raw["Treatment_source"] = raw["Treatment"]
     raw["animal_id_reconciled"] = raw["subject_id"]
     moved = raw["AnimalID"].eq("FR5-4") & raw["E"].isin(["E2", "E10"])
     raw.loc[moved, "animal_id_reconciled"] = "E2|FR5-4"
     control = raw["E"].eq("E10") & raw["AnimalID"].eq("FR6-2") & raw["Treatment"].eq("Control")
     raw.loc[control, "Treatment"] = "Water"
-    after_transfer = moved & raw["E"].eq("E10") & raw["Date"].gt(pd.Timestamp("2026-04-07"))
+    after_transfer = moved & raw["E"].eq("E10") & raw["Date"].gt(pd.Timestamp("2025-04-07"))
     raw.loc[after_transfer, "Treatment"] = "Water"
     raw["author_clarification"] = ""
     raw.loc[control, "author_clarification"] = "Control label reconciled to Water in control cage E10"
-    raw.loc[moved, "author_clarification"] = "Same animal; humane transfer for dehydration after day-6 measurement on 2026-04-07 (author timeline, log pending)"
+    raw.loc[moved, "author_clarification"] = "Same animal; humane transfer for dehydration after day-6 measurement on 2025-04-07 (author-confirmed calendar)"
     raw["post_humane_transfer"] = after_transfer
     raw["BodyWeight"] = pd.to_numeric(raw["BodyWeight"], errors="coerce")
     raw["cohort"] = assign_cohort(raw["E"], raw["Date"])
@@ -704,11 +704,11 @@ Figure 1 is an exploratory April-cohort analysis. It does not reproduce the lega
 
 ## Cohorts and source integrity
 
-- E1-E12: author-reported start on 2 April 2026, with readings on 3, 5, 7, 10 and 12 April. The first three readings retain analysis labels 1, 3 and 6. The dated laboratory log is pending. Study_dates.csv preserves the source calendar.
+- E1-E12: author-confirmed start on 2 April 2025, with readings on 3, 5, 7, 10 and 12 April. The first three readings retain analysis labels 1, 3 and 6. The archived entries are dated January 2025. Study_dates.csv preserves the source calendar.
 - August add-on: E13/E14, dated August 18, 21, and 24, 2025. It contains {len(august_c)} consumption-table rows, all Bottle_Weight, and {len(august_w)} mouse-weight rows. It contains zero measured Bottle_Volume rows and is not pooled with April.
 - The raw consumption CSV contains {int(consumption_raw['measured_zero_value'].sum())} measured zero values. The apparent August zero-volume/intake values in the legacy combined output were join/fill artifacts: absent Bottle_Volume was converted to zero. This pipeline never imputes absent bottle volume.
 - E9 is retained: {e9_rows} primary rows for one mouse, with genotype explicitly represented as Unknown. The consumption file separately labels its volume record NPY, so the cross-file genotype conflict is preserved rather than guessed away.
-- Author clarification (8 September 2026): FR5-4 was transferred from allulose cage E2 to water-control cage E10 for dehydration after the day-6 reading (7 April 2026 on the provisional calendar). Both cage records identify the same animal. The primary window retains its pre-transfer allulose observations; later observations are flagged as post-transfer. E10/FR6-2, originally labelled Control, is reconciled to Water. Study_dates.csv preserves the archived dates. Source labels are retained.
+- Author clarification (8 September 2026): FR5-4 was transferred from allulose cage E2 to water-control cage E10 for dehydration after the day-6 reading (7 April 2025 on the confirmed calendar). Both cage records identify the same animal. The primary window retains its pre-transfer allulose observations; later observations are flagged as post-transfer. E10/FR6-2, originally labelled Control, is reconciled to Water. Study_dates.csv preserves the archived dates. Source labels are retained.
 - Cages containing multiple mouse-level treatment labels are flagged in cage_design_and_size_qc.csv. For the body-weight endpoint, only valid rows matching the cage bottle treatment enter the cage-balanced primary summary.
 - There are {invalid_weights} nonpositive/missing weight rows. They are flagged as invalid and never interpreted as 0-g mice. None is needed to complete the April Day 1/3/6 primary series.
 

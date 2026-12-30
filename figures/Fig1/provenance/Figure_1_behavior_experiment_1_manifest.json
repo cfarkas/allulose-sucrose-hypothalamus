@@ -2,7 +2,7 @@
   "analysis_directory": "/media/server/STORAGE/Apotome/Paper/analyses/Fig1/results",
   "analysis_status": "exploratory",
   "calendar_review": {
-    "basis": "Author correction, laboratory log pending",
+    "basis": "Author-confirmed April 2025 dates, archived January dates in Study_dates.csv",
     "calendar": "Fig1/provenance/Study_dates.csv",
     "scope": "The original cohort label, renderer hash and graphics below describe the earlier rendering. The plotted values and statistics were reproduced using the author timeline.",
     "working_cohort": "April_E1-E12"

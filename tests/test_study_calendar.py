@@ -1,4 +1,4 @@
-"""Check provenance and scope of the authors' provisional calendar."""
+"""Check provenance and scope of the authors' confirmed calendar."""
 import csv
 import hashlib
 import json
@@ -24,7 +24,7 @@ class StudyCalendar(unittest.TestCase):
             row["recorded_date"]: row["author_timeline"]
             for row in calendar if row["series"].startswith("E1–E12")
         }
-        self.assertEqual(revised["2025-01-12"], "2026-04-02")
+        self.assertEqual(revised["2025-01-12"], "2025-04-02")
         original_by_date = {updated: source for source, updated in revised.items()}
         self.assertEqual(len(original_by_date), len(revised))
         archive = json.loads((ROOT / "manifest.json").read_text())["tree"]["files"]
@@ -73,11 +73,11 @@ class StudyCalendar(unittest.TestCase):
                     else:
                         self.assertIn(row["E"], {f"E{i}" for i in range(1, 13)})
                         self.assertEqual(revised[old], new)
-                        self.assertIn("pending", row["DateBasis"])
-                        self.assertEqual(date.fromisoformat(new) - date(2026, 4, 2),
+                        self.assertIn("Author-confirmed", row["DateBasis"])
+                        self.assertEqual(date.fromisoformat(new) - date(2025, 4, 2),
                                          date.fromisoformat(old) - date(2025, 1, 12))
                         counts[new] += 1
-            self.assertEqual(counts, {f"2026-04-{n:02d}": 49 for n in (3, 5, 7, 10, 12)})
+            self.assertEqual(counts, {f"2025-04-{n:02d}": 49 for n in (3, 5, 7, 10, 12)})
             self.assertEqual(water_only, {f"2025-08-{n}": 8 for n in (18, 21, 24)})
 
     def test_series_start_only(self):
@@ -88,9 +88,13 @@ class StudyCalendar(unittest.TestCase):
         self.assertEqual(len(dates), 3)
         for row in dates:
             self.assertEqual(row["source_sha256"], sources[row["animal"]]["source_sha256"])
-            self.assertEqual(row["author_reported_series_start"], "2026-04-15")
+            self.assertEqual(row["author_reported_series_start"], "2025-04-15")
             self.assertTrue(row["recorded_acquisition_utc"].endswith("Z"))
-            self.assertEqual(row["verified_individual_acquisition_date"], "")
+            acquired = row["recorded_acquisition_utc"][:10]
+            self.assertEqual(row["verified_individual_acquisition_date"], acquired)
+            self.assertEqual(acquired, {"Water": "2025-06-17", "Sucrose": "2025-08-04",
+                                       "Allulose": "2025-08-06"}[row["condition"]])
+            self.assertLess(row["author_reported_series_start"], acquired)
             self.assertEqual(row["verified_individual_collection_date"], "")
 
     def test_water_only_weight_cells(self):

@@ -25,32 +25,37 @@ original metadata.
 
 ## Study calendar
 
-This checkout applies the authors’ provisional correction to the single-bottle
-working tables for Figures 1, S1 and S2. The authors report the start of exposure
-as **2 April 2026**. The dated laboratory log is pending. In the working CSVs,
-`Date` and `RecordedDate` both use the author timeline. `DateBasis` identifies
-its verification status. The [calendar register](figures/Fig1/provenance/Study_dates.csv)
-retains the archived dates. The numerical observations and analysis windows
-are unchanged.
+The authors confirmed **2 April 2025** as the start of single-bottle
+exposure for cages E1–E12. The archived weight and bottle files date the
+readings to January 2025, before the ethics certificate of 31 March 2025.
+The working tables for Figures 1, S1 and S2 use the author-confirmed calendar
+in both Date and RecordedDate. DateBasis identifies the correction.
+The [calendar register](figures/Fig1/provenance/Study_dates.csv) preserves
+the source dates. The shift of 80 days leaves the elapsed times, measured
+values and analysis windows unchanged.
 
 | Event | Archived date | Author timeline | Analysis label |
 | --- | --- | --- | --- |
-| Start of exposure | 12 Jan 2025 | 2 Apr 2026 | No reading |
-| First reading | 13 Jan 2025 | 3 Apr 2026 | 1 |
-| Second reading | 15 Jan 2025 | 5 Apr 2026 | 3 |
-| Reading before the transfer of FR5-4 | 17 Jan 2025 | 7 Apr 2026 | 6 |
-| Follow-up | 20 Jan 2025 | 10 Apr 2026 | 9 |
-| Follow-up | 22 Jan 2025 | 12 Apr 2026 | 11 |
+| Start of exposure | 12 Jan 2025 | 2 Apr 2025 | No reading |
+| First reading | 13 Jan 2025 | 3 Apr 2025 | 1 |
+| Second reading | 15 Jan 2025 | 5 Apr 2025 | 3 |
+| Reading before the transfer of FR5-4 | 17 Jan 2025 | 7 Apr 2025 | 6 |
+| Follow-up | 20 Jan 2025 | 10 Apr 2025 | 9 |
+| Follow-up | 22 Jan 2025 | 12 Apr 2025 | 11 |
 
 The [study calendar](figures/Fig1/provenance/Study_dates.csv) also covers the
 separate August 2025 water series and the October–November 2025 two-bottle
 experiment. Both retain their recorded dates.
 
-The authors identify **15 April 2026** as the start of the Figure 2C series.
+The authors confirmed **15 April 2025** as the start of the Figure 2C series.
 The [three image records](figures/Fig2/source_data/panel_C_image_dates.csv)
-retain the microscope timestamps and file hashes. Individual collection and
-imaging dates remain unresolved. The source CZI files and published Zenodo
-records are unchanged. Existing release receipts describe the earlier analysis.
+give the original CZI acquisition dates of 17 June, 4 August and 6 August 2025.
+Individual tissue collection dates are unavailable.
+
+For the separate immunoblot cohort, the authors confirmed collection of eight
+basal hypothalamus samples on 27 November 2026. UMEB authorized access from
+17 through 27 November 2026. The original scans and published Zenodo records
+are unchanged.
 
 ### Supplementary records
 
