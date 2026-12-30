@@ -11,6 +11,14 @@ human microglial labels and trained-model downloads. The workflow retrieves
 microscopy datasets from Zenodo and combines them with the figure graphics,
 analysis scripts and portable numerical inputs in this repository.
 
+## Version 2
+
+The [GitHub release](https://github.com/cfarkas/allulose-sucrose-hypothalamus/releases/tag/v2.0.0) and
+[Zenodo version 2](https://doi.org/10.5281/zenodo.25511745) provide the revised
+manuscripts, study calendar, Figure 4 immunoblots and animal-level spatial
+analyses. Both repositories contain the same four ZIP archives. The DOI in
+the manuscripts now resolves to the public record.
+
 ## Author information
 
 The [current manuscript byline](manuscript-authors.csv) lists 21 authors in
@@ -20,8 +28,8 @@ and precedes Ricardo Flores of Universidad San Sebastián. Matías provided the
 D-allulose used in the study, assessed its purity and reviewed the manuscript.
 
 The [release plan](release_plan.json) describes the original 18-creator
-data and software release. The four published Zenodo records retain their
-original metadata.
+data and software release. The four original Zenodo records retain their
+publication dates.
 
 ## Study calendar
 
@@ -93,14 +101,14 @@ Linux computer or server.
 
 ### Paper and data on Zenodo
 
-The figure workflow needs the software and source data in all four records.
+The automated workflow uses the four original records listed below.
 The preparation command below downloads, verifies and unpacks them, then sets
 up the scientific environments. Individual records do not need to be downloaded
 manually.
 
 | Contents | Zenodo record |
 | --- | --- |
-| Software, manuscript, and figure files | [22265239](https://zenodo.org/records/22265239) |
+| Original software, manuscript and figure files | [22265239](https://zenodo.org/records/22265239) |
 | Main-figure data (1–5) | [22265241](https://zenodo.org/records/22265241) |
 | Supplementary-figure data (S1–S5) | [22265243](https://zenodo.org/records/22265243) |
 | Full-resolution tissue scans for Figure S3 | [22284125](https://zenodo.org/records/22284125) |
