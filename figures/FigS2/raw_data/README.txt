@@ -11,3 +11,5 @@ labels 1, 3 and 6 correspond to exposure days 2, 4 and 6. See
 Fig1/provenance/Study_dates.csv for the full calendar and scope. In the manifest,
 source_sha256 identifies the archived input and destination_sha256 identifies
 this working version. The script also accepts the archived input.
+
+E10 was a water cage. The working Treatment field uses Water for FR5-4 and FR6-2. ArchivedTreatment preserves the original labels. FR5-4 moved from E2 (allulose) to E10 after the measurement on 7 April 2025. Only the pre-transfer E2 measurements entered the primary comparison. POMC and Mixed describe the cages for this transfer. The genotype of FR8-1 in E9 remains unknown. NPY labels the bottle volume record only.

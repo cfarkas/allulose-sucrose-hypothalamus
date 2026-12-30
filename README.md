@@ -28,6 +28,7 @@ original metadata.
 The authors confirmed **2 April 2025** as the start of single-bottle
 exposure for cages E1–E12. The archived weight and bottle files date the
 readings to January 2025, before the ethics certificate of 31 March 2025.
+The authors attributed the discrepancy to an error in recording dates.
 The working tables for Figures 1, S1 and S2 use the author-confirmed calendar
 in both Date and RecordedDate. DateBasis identifies the correction.
 The [calendar register](figures/Fig1/provenance/Study_dates.csv) preserves
@@ -56,6 +57,10 @@ For the separate immunoblot cohort, the authors confirmed collection of eight
 basal hypothalamus samples on 27 November 2026. UMEB authorized access from
 17 through 27 November 2026. The original scans and published Zenodo records
 are unchanged.
+
+### Treatment and cage labels
+
+E10 was a water cage. The working Treatment field uses Water for FR5-4 and FR6-2. ArchivedTreatment preserves the original labels. FR5-4 moved from E2 (allulose) to E10 after the measurement on 7 April 2025. Only the pre-transfer E2 measurements entered the primary comparison. POMC and Mixed describe the cages for this transfer. The genotype of FR8-1 in E9 remains unknown. NPY labels the bottle volume record only.
 
 ### Supplementary records
 

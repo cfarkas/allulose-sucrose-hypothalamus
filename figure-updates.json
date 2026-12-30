@@ -1,7 +1,7 @@
 {
   "schema": "apotome-figure-updates-v1",
   "date": "2026-12-30",
-  "description": "Figures 1\u20135 and S1\u2013S8: English masters, English/Spanish individual panels, captions, source tables, analysis scripts and reproduction instructions. Author-confirmed April 2025 dates for E1\u2013E12 and Figure 2C, archived source dates, original CZI acquisition dates and November 2026 immunoblot collection. RecordedDate now uses the working calendar. Includes Hoja 2 weight corrections and the confirmed NPY-M date. The manuscript byline now includes 21 authors.",
+  "description": "Figures 1\u20135 and S1\u2013S8: English masters, English/Spanish individual panels, captions, source tables, analysis scripts and reproduction instructions. Author-confirmed April 2025 dates for E1\u2013E12 and Figure 2C, archived source dates, original CZI acquisition dates and November 2026 immunoblot collection. RecordedDate now uses the working calendar. Includes Hoja 2 weight corrections and the confirmed NPY-M date. The manuscript byline now includes 21 authors. E10 is a water cage. FR5-4 retained the pre-transfer E2 measurements.",
   "base_manifest_sha256": "df2ebb51339fdc3cc84dd8bbfb232647570d7e2cd0f12c19a5538ff7b7dd071d",
   "archived_figure_count": 10,
   "updated_figure_count": 4,
@@ -16,8 +16,8 @@
     },
     {
       "path": "Fig1/01_analyze_behavior_experiment1.py",
-      "sha256": "3fe126d38e14f10a439bd0284f8c71d2a220c08fae240a1ed9af539e2937b425",
-      "size": 44391,
+      "sha256": "b3ac31cbd3df1241e99fcfb65771316b85dcc59f61c6d352c2adc74737800969",
+      "size": 44635,
       "mode": "0644",
       "change": "updated"
     },
@@ -247,8 +247,8 @@
     },
     {
       "path": "Fig1/provenance/FIGURE1_STATISTICAL_AUDIT.md",
-      "sha256": "428561c92763209f62ba884980e22b13f2a4a1737b72fd5c1904a919faddd42b",
-      "size": 4996,
+      "sha256": "71f542f8fa4e34e2f869528f5ffbff2c191611aaa9806450448c6010f0487bf4",
+      "size": 5033,
       "mode": "0644",
       "change": "updated"
     },
@@ -380,15 +380,15 @@
     },
     {
       "path": "Fig1/raw_data/RAW_DATA_MANIFEST.csv",
-      "sha256": "5457a6e610962b03f6317b963d0224863ffe1ad263bef92984e7ac1c16db0fc9",
+      "sha256": "57b6039c7eb75cb469770635451fb37cb4e79e33e49f89d2ce38dba8bfe361b5",
       "size": 1029,
       "mode": "0644",
       "change": "updated"
     },
     {
       "path": "Fig1/raw_data/README.txt",
-      "sha256": "a655f1504729e20517a32e063bdba398d36c933af5a1b1d5af20001c98eaef3c",
-      "size": 805,
+      "sha256": "0a9dd830d59122834d52fa5b322bbd629acfd3e5b0bc68d307fcee0b0573e23f",
+      "size": 1224,
       "mode": "0644",
       "change": "updated"
     },
@@ -401,8 +401,8 @@
     },
     {
       "path": "Fig1/raw_data/weights.csv",
-      "sha256": "a500fd24f69bd5f059fe5aa4dddacaa9a572b29c7a5518e55926430171a07178",
-      "size": 16724,
+      "sha256": "ee030e9ac808993287ecbcc09d669b07779c0e97e9bccaecba083021cb9a1247",
+      "size": 17840,
       "mode": "0644",
       "change": "updated"
     },
@@ -5602,8 +5602,8 @@
     },
     {
       "path": "FigS1/01_analyze_single_bottle_male.py",
-      "sha256": "6b73bae8e68f7518a4f6513c0dba0fe76b2d176824d784408d622e8eaba0b9d8",
-      "size": 42302,
+      "sha256": "bc79d41a5006467181ea01cbf5b5889523bcf06455074f3d8bd5293404c0ff6a",
+      "size": 42477,
       "mode": "0644",
       "change": "updated"
     },
@@ -5938,15 +5938,15 @@
     },
     {
       "path": "FigS1/raw_data/RAW_DATA_MANIFEST.csv",
-      "sha256": "1bd585aac3c5b0e746e4649921a0bbff223f932c232f12bdb1370b3c6b896651",
+      "sha256": "b5e5b3691bf81f3ac82fc289e6ac8f7870f98150b12b44800b646d701ef4acf6",
       "size": 1033,
       "mode": "0644",
       "change": "updated"
     },
     {
       "path": "FigS1/raw_data/README.txt",
-      "sha256": "0b5c9400b64e5387164188e3a5c9fa3a3d38497c8b17a5c0f9f4230a1eb910e9",
-      "size": 806,
+      "sha256": "a03fb50c9d4fc2a5603117f21fe7a6dfe2bb4477d6f0cb0edc510416ed400061",
+      "size": 1225,
       "mode": "0644",
       "change": "updated"
     },
@@ -5959,8 +5959,8 @@
     },
     {
       "path": "FigS1/raw_data/weights.csv",
-      "sha256": "a500fd24f69bd5f059fe5aa4dddacaa9a572b29c7a5518e55926430171a07178",
-      "size": 16724,
+      "sha256": "ee030e9ac808993287ecbcc09d669b07779c0e97e9bccaecba083021cb9a1247",
+      "size": 17840,
       "mode": "0644",
       "change": "updated"
     },
@@ -6015,8 +6015,8 @@
     },
     {
       "path": "FigS2/01_analyze_single_bottle_female.py",
-      "sha256": "9ffba810a8ea3e5696a4187858300cf39340ef0562229ac4666fe3589a127bfc",
-      "size": 42308,
+      "sha256": "4ab596e26d355c6a7a55b2da2307e0819ffd1b4d5a4baae45bda952b5eb2d46f",
+      "size": 42483,
       "mode": "0644",
       "change": "updated"
     },
@@ -6351,15 +6351,15 @@
     },
     {
       "path": "FigS2/raw_data/RAW_DATA_MANIFEST.csv",
-      "sha256": "70c077e29088e2308561401422ceb7dfac7a6b6ddb19858affd333e2f45e88e1",
+      "sha256": "b9f6727ac916492154ac80b7540427e1e925539728c17a5539605d71934fa2f1",
       "size": 1033,
       "mode": "0644",
       "change": "updated"
     },
     {
       "path": "FigS2/raw_data/README.txt",
-      "sha256": "e34115e57d5996e290b6aad8302858b3e52d09e00331c8b4ae7cc6606188a13a",
-      "size": 806,
+      "sha256": "4ec9135a1161778c16e0dcc9fc7408fbcebfca6ce53b9706395a02e9b44391d0",
+      "size": 1225,
       "mode": "0644",
       "change": "updated"
     },
@@ -6372,8 +6372,8 @@
     },
     {
       "path": "FigS2/raw_data/weights.csv",
-      "sha256": "a500fd24f69bd5f059fe5aa4dddacaa9a572b29c7a5518e55926430171a07178",
-      "size": 16724,
+      "sha256": "ee030e9ac808993287ecbcc09d669b07779c0e97e9bccaecba083021cb9a1247",
+      "size": 17840,
       "mode": "0644",
       "change": "updated"
     },
@@ -7457,8 +7457,8 @@
     },
     {
       "path": "FigS5/README.txt",
-      "sha256": "f0bccc2c465393446cbd8bf5a758ee372860163dff38e44c9a15d42006bef5b8",
-      "size": 3042,
+      "sha256": "cddf3393b2c3b18e510206b1f48418e0269472187dd86bf436cbaedc6a426586",
+      "size": 3084,
       "mode": "0644",
       "change": "updated"
     },
@@ -9501,8 +9501,8 @@
     },
     {
       "path": "scripts/Fig1/01_analyze_behavior_experiment1.py",
-      "sha256": "3fe126d38e14f10a439bd0284f8c71d2a220c08fae240a1ed9af539e2937b425",
-      "size": 44391,
+      "sha256": "b3ac31cbd3df1241e99fcfb65771316b85dcc59f61c6d352c2adc74737800969",
+      "size": 44635,
       "mode": "0644",
       "change": "updated"
     },
@@ -9858,8 +9858,8 @@
     },
     {
       "path": "scripts/FigS1/01_analyze_single_bottle_male.py",
-      "sha256": "6b73bae8e68f7518a4f6513c0dba0fe76b2d176824d784408d622e8eaba0b9d8",
-      "size": 42302,
+      "sha256": "bc79d41a5006467181ea01cbf5b5889523bcf06455074f3d8bd5293404c0ff6a",
+      "size": 42477,
       "mode": "0644",
       "change": "updated"
     },
@@ -9879,8 +9879,8 @@
     },
     {
       "path": "scripts/FigS2/01_analyze_single_bottle_female.py",
-      "sha256": "9ffba810a8ea3e5696a4187858300cf39340ef0562229ac4666fe3589a127bfc",
-      "size": 42308,
+      "sha256": "4ab596e26d355c6a7a55b2da2307e0819ffd1b4d5a4baae45bda952b5eb2d46f",
+      "size": 42483,
       "mode": "0644",
       "change": "updated"
     },

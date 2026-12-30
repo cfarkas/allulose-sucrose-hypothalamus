@@ -41,7 +41,7 @@ class StudyCalendar(unittest.TestCase):
                 self.assertEqual(len(payload), int(entry["size_bytes"]))
                 self.assertEqual(entry["source_sha256"], hashes[figure + "/" + name])
                 self.assertEqual(payload, (FIGURES / "Fig1" / name).read_bytes())
-                # Reverse just the two added fields and the calendar mapping.
+                # Recover dates and source labels before checking the archived SHA-256.
                 # Preserve whitespace and the original decimal precision.
                 original = bytearray()
                 for number, line in enumerate(payload.splitlines(keepends=True)):
@@ -50,9 +50,19 @@ class StudyCalendar(unittest.TestCase):
                         continue
                     body = line.rstrip(b"\r\n")
                     if number == 0:
-                        source = body.removesuffix(b",RecordedDate,DateBasis")
+                        source = body.removesuffix(b",ArchivedTreatment").removesuffix(b",RecordedDate,DateBasis")
                     else:
-                        fields = body.split(b",", 8)
+                        if name.endswith("weights.csv"):
+                            row_data, archived = body.rsplit(b",", 1)
+                        else:
+                            row_data = body
+                        fields = row_data.split(b",", 8)
+                        if name.endswith("weights.csv"):
+                            if fields[0] == b"E10":
+                                self.assertEqual(fields[1], b"Water")
+                            else:
+                                self.assertEqual(fields[1], archived)
+                            fields[1] = archived
                         self.assertEqual(len(fields), 9)
                         column = 5 if name.endswith("weights.csv") else 4
                         self.assertEqual(fields[column], fields[7])
@@ -79,6 +89,18 @@ class StudyCalendar(unittest.TestCase):
                         counts[new] += 1
             self.assertEqual(counts, {f"2025-04-{n:02d}": 49 for n in (3, 5, 7, 10, 12)})
             self.assertEqual(water_only, {f"2025-08-{n}": 8 for n in (18, 21, 24)})
+
+    def test_transfer(self):
+        rows = records(FIGURES / "Fig1/raw_data/weights.csv")
+        water = [r for r in rows if r["E"] == "E10" and r["AnimalID"] == "FR5-4"]
+        initial = [r for r in rows if r["E"] == "E2" and r["AnimalID"] == "FR5-4"]
+        self.assertEqual(len(water), 5)
+        self.assertEqual(len(initial), 5)
+        self.assertEqual({r["Treatment"] for r in water}, {"Water"})
+        self.assertEqual({r["Treatment"] for r in initial}, {"Allulose"})
+        self.assertEqual([r["Date"] for r in water if float(r["BodyWeight"]) > 0], ["2025-04-12"])
+        self.assertEqual([r["Date"] for r in initial if float(r["BodyWeight"]) > 0],
+                         ["2025-04-03", "2025-04-05", "2025-04-07"])
 
     def test_series_start_only(self):
         folder = FIGURES / "Fig2/source_data"

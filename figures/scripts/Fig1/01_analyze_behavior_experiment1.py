@@ -524,14 +524,15 @@ def prepare_weights(path: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFram
     raw["Date"] = working_dates(raw)
     # Author clarification, 2026-09-08: FR5-4 moved E2 -> E10 for dehydration
     # on 7 April 2025 AFTER the day-6 measurement. Keep source labels and records.
-    raw["Treatment_source"] = raw["Treatment"]
+    raw["Treatment_source"] = normalize_treatment(raw.pop("ArchivedTreatment")) if "ArchivedTreatment" in raw else raw["Treatment"]
     raw["animal_id_reconciled"] = raw["subject_id"]
     moved = raw["AnimalID"].eq("FR5-4") & raw["E"].isin(["E2", "E10"])
     raw.loc[moved, "animal_id_reconciled"] = "E2|FR5-4"
-    control = raw["E"].eq("E10") & raw["AnimalID"].eq("FR6-2") & raw["Treatment"].eq("Control")
+    control = raw["E"].eq("E10") & raw["AnimalID"].eq("FR6-2") & raw["Treatment_source"].eq("Control")
     raw.loc[control, "Treatment"] = "Water"
     after_transfer = moved & raw["E"].eq("E10") & raw["Date"].gt(pd.Timestamp("2025-04-07"))
-    raw.loc[after_transfer, "Treatment"] = "Water"
+    # E10 is a water cage. Pre-transfer zero placeholders are invalid.
+    raw.loc[moved & raw["E"].eq("E10"), "Treatment"] = "Water"
     raw["author_clarification"] = ""
     raw.loc[control, "author_clarification"] = "Control label reconciled to Water in control cage E10"
     raw.loc[moved, "author_clarification"] = "Same animal; humane transfer for dehydration after day-6 measurement on 2025-04-07 (author-confirmed calendar)"
@@ -624,7 +625,7 @@ def make_cage_design(consumption_raw: pd.DataFrame, weights_raw: pd.DataFrame) -
             "included_consumption_primary": cage in APRIL_CAGES,
             "included_body_weight_primary": bool(primary_w.shape[0]),
             "design_note": (
-                "mixed mouse-level treatment labels within cage" if cage == "E10" else
+                "water cage with a post-transfer observation excluded from the primary analysis" if cage == "E10" else
                 "cross-file genotype metadata disagreement; weight genotype retained as Unknown" if cage == "E9" else ""
             ),
         })
@@ -707,8 +708,8 @@ Figure 1 is an exploratory April-cohort analysis. It does not reproduce the lega
 - E1-E12: author-confirmed start on 2 April 2025, with readings on 3, 5, 7, 10 and 12 April. The first three readings retain analysis labels 1, 3 and 6. The archived entries are dated January 2025. Study_dates.csv preserves the source calendar.
 - August add-on: E13/E14, dated August 18, 21, and 24, 2025. It contains {len(august_c)} consumption-table rows, all Bottle_Weight, and {len(august_w)} mouse-weight rows. It contains zero measured Bottle_Volume rows and is not pooled with April.
 - The raw consumption CSV contains {int(consumption_raw['measured_zero_value'].sum())} measured zero values. The apparent August zero-volume/intake values in the legacy combined output were join/fill artifacts: absent Bottle_Volume was converted to zero. This pipeline never imputes absent bottle volume.
-- E9 is retained: {e9_rows} primary rows for one mouse, with genotype explicitly represented as Unknown. The consumption file separately labels its volume record NPY, so the cross-file genotype conflict is preserved rather than guessed away.
-- Author clarification (8 September 2026): FR5-4 was transferred from allulose cage E2 to water-control cage E10 for dehydration after the day-6 reading (7 April 2025 on the confirmed calendar). Both cage records identify the same animal. The primary window retains its pre-transfer allulose observations; later observations are flagged as post-transfer. E10/FR6-2, originally labelled Control, is reconciled to Water. Study_dates.csv preserves the archived dates. Source labels are retained.
+- E9 is retained: {e9_rows} primary rows for one mouse, with genotype explicitly represented as Unknown. NPY is the volume record label. FR8-1 has no confirmed individual genotype.
+- Author clarification (8 September 2026): FR5-4 was transferred from allulose cage E2 to water-control cage E10 for dehydration after the day-6 reading (7 April 2025 on the confirmed calendar). Both cage records identify the same animal. The primary window retains its pre-transfer allulose observations; later observations are flagged as post-transfer. E10/FR6-2, originally labelled Control, is reconciled to Water. Study_dates.csv preserves the archived dates. For FR5-4, POMC and Mixed describe E2 and E10. The working E10 treatment is Water. ArchivedTreatment preserves source labels.
 - Cages containing multiple mouse-level treatment labels are flagged in cage_design_and_size_qc.csv. For the body-weight endpoint, only valid rows matching the cage bottle treatment enter the cage-balanced primary summary.
 - There are {invalid_weights} nonpositive/missing weight rows. They are flagged as invalid and never interpreted as 0-g mice. None is needed to complete the April Day 1/3/6 primary series.
 

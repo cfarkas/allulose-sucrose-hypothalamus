@@ -532,14 +532,15 @@ def prepare_weights(path: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFram
     raw["Date"] = working_dates(raw)
     # Author clarification, 2026-09-08: FR5-4 moved E2 -> E10 for dehydration
     # on 7 April 2025 AFTER the day-6 measurement. Keep source labels and records.
-    raw["Treatment_source"] = raw["Treatment"]
+    raw["Treatment_source"] = normalize_treatment(raw.pop("ArchivedTreatment")) if "ArchivedTreatment" in raw else raw["Treatment"]
     raw["animal_id_reconciled"] = raw["subject_id"]
     moved = raw["AnimalID"].eq("FR5-4") & raw["E"].isin(["E2", "E10"])
     raw.loc[moved, "animal_id_reconciled"] = "E2|FR5-4"
-    control = raw["E"].eq("E10") & raw["AnimalID"].eq("FR6-2") & raw["Treatment"].eq("Control")
+    control = raw["E"].eq("E10") & raw["AnimalID"].eq("FR6-2") & raw["Treatment_source"].eq("Control")
     raw.loc[control, "Treatment"] = "Water"
     after_transfer = moved & raw["E"].eq("E10") & raw["Date"].gt(pd.Timestamp("2025-04-07"))
-    raw.loc[after_transfer, "Treatment"] = "Water"
+    # E10 is a water cage. Pre-transfer zero placeholders are invalid.
+    raw.loc[moved & raw["E"].eq("E10"), "Treatment"] = "Water"
     raw["author_clarification"] = ""
     raw.loc[control, "author_clarification"] = "Control label reconciled to Water in control cage E10"
     raw.loc[moved, "author_clarification"] = "Same animal; humane transfer for dehydration after day-6 measurement on 2025-04-07 (author-confirmed calendar)"

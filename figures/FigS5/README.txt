@@ -1,9 +1,9 @@
 FIGURE S5 — ACTH/CLIP-ASSOCIATED c-FOS AFTER FIRST ORAL EXPOSURE
 
 Figure S5 examines oral water, sucrose or allulose after a 16-hour fast in
-one-year-old mice without sugar familiarization. ACTH/CLIP F-3 staining
-(sc-373878, 1:100) identifies a POMC-derived peptide signal. Tissue was
-postfixed without vascular perfusion.
+14-week-old mice without sugar familiarization. ACTH/CLIP F-3 staining
+(sc-373878, 1:100) identifies a POMC-derived peptide signal. Brains were
+immersion-fixed without vascular perfusion 45 minutes after the oral challenge.
 
 The cohort has three animals per condition: eight wild-type animals and
 NPY-M, a male NPY-GFP animal in Water. NPY-M channels are DAPI, 488 NPY-GFP,
