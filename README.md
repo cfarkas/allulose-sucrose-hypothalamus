@@ -13,12 +13,15 @@ analysis scripts and portable numerical inputs in this repository.
 
 ## Author information
 
-The manuscript credits **Daniela Mennickent** (D.M.) and **Ricardo Flores**
-(R.F.). Ricardo Flores is affiliated with Universidad San Sebastián, Chile.
-The 20-author manuscript and the original 18-creator data release have
-different author lists. The [release plan](release_plan.json) retains the
-original order with the updated name and affiliation. The four published
-Zenodo records retain their original metadata.
+The [current manuscript byline](manuscript-authors.csv) lists 21 authors in
+the order used in both journal formats. Matías A. Carrillo-Muñoz of
+Universidad Católica de la Santísima Concepción follows Daniela Mennickent
+and precedes Ricardo Flores of Universidad San Sebastián. Matías provided the
+D-allulose used in the study, assessed its purity and reviewed the manuscript.
+
+The [release plan](release_plan.json) describes the original 18-creator
+data and software release. The four published Zenodo records retain their
+original metadata.
 
 ## Study calendar
 
