@@ -35,9 +35,7 @@ publication dates.
 
 ### Single-bottle study (E1–E12)
 
-The authors corrected a date-entry error and confirmed that the experimental calendar began on 2 April 2025. Measurements, elapsed intervals and statistical results remain unchanged. The correction history is available in the accompanying provenance files.
-
-The [date register (Excel)](https://github.com/cfarkas/allulose-sucrose-hypothalamus/releases/download/v2.0.0/Study_dates.xlsx) shows the original January 2025 dates, which precede the ethics certificate of 31 March 2025.
+The authors report **2 April 2025** as the corrected start of exposure. The [source and corrected dates](https://github.com/cfarkas/allulose-sucrose-hypothalamus/releases/download/v2.0.0/Study_dates.xlsx) include the original January 2025 entries, which predate the ethics certificate of 31 March 2025. See [Zenodo v2](https://doi.org/10.5281/zenodo.25511745) for the authors’ explanation.
 
 ### Imaging and other cohorts
 
