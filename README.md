@@ -33,38 +33,22 @@ publication dates.
 
 ## Study calendar
 
-The authors confirmed **2 April 2025** as the start of single-bottle
-exposure for cages E1–E12. The archived weight and bottle files date the
-readings to January 2025, before the ethics certificate of 31 March 2025.
-The authors attributed the discrepancy to an error in recording dates.
-The working tables for Figures 1, S1 and S2 use the author-confirmed calendar
-in both Date and RecordedDate. DateBasis identifies the correction.
-The [calendar register](figures/Fig1/provenance/Study_dates.csv) preserves
-the source dates. The shift of 80 days leaves the elapsed times, measured
-values and analysis windows unchanged.
+### Single-bottle study (E1–E12)
 
-| Event | Archived date | Author timeline | Analysis label |
-| --- | --- | --- | --- |
-| Start of exposure | 12 Jan 2025 | 2 Apr 2025 | No reading |
-| First reading | 13 Jan 2025 | 3 Apr 2025 | 1 |
-| Second reading | 15 Jan 2025 | 5 Apr 2025 | 3 |
-| Reading before the transfer of FR5-4 | 17 Jan 2025 | 7 Apr 2025 | 6 |
-| Follow-up | 20 Jan 2025 | 10 Apr 2025 | 9 |
-| Follow-up | 22 Jan 2025 | 12 Apr 2025 | 11 |
+The authors corrected a date-entry error and confirmed that the experimental calendar began on 2 April 2025. Measurements, elapsed intervals and statistical results remain unchanged. The correction history is available in the accompanying provenance files.
 
-The [study calendar](figures/Fig1/provenance/Study_dates.csv) also covers the
-separate August 2025 water series and the October–November 2025 two-bottle
-experiment. Both retain their recorded dates.
+The [date register (Excel)](https://github.com/cfarkas/allulose-sucrose-hypothalamus/releases/download/v2.0.0/Study_dates.xlsx) shows the original January 2025 dates, which precede the ethics certificate of 31 March 2025.
 
-The authors confirmed **15 April 2025** as the start of the Figure 2C series.
-The [three image records](figures/Fig2/source_data/panel_C_image_dates.csv)
-give the original CZI acquisition dates of 17 June, 4 August and 6 August 2025.
-Individual tissue collection dates are unavailable.
+### Imaging and other cohorts
 
-For the separate immunoblot cohort, the authors confirmed collection of eight
-basal hypothalamus samples on 27 November 2026. UMEB authorized access from
-17 through 27 November 2026. The original scans and published Zenodo records
-are unchanged.
+The Figure 2C series began on 15 April 2025 according to the authors.
+The [three CZI files](figures/Fig2/source_data/panel_C_image_dates.csv) record
+acquisitions on 17 June, 4 August and 6 August 2025. Individual tissue
+collection dates are unavailable. The August water-only and October–November
+two-bottle series retain their recorded dates.
+
+The authors confirmed collection of eight basal hypothalamus samples for
+immunoblotting on 27 November 2026. UMEB authorized access from 17 to 27 November.
 
 ### Treatment and cage labels
 
